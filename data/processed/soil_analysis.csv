@@ -1,0 +1,13 @@
+sample_id,profile,period,layer_order,layer,depth_top_cm,depth_bottom_cm,bottom_open,p_resin_mg_dm3,om_g_dm3,ph_cacl2,k_mmolc_dm3,ca_mmolc_dm3,mg_mmolc_dm3,h_al_mmolc_dm3,al_mmolc_dm3,sb_mmolc_dm3,cec_mmolc_dm3,v_pct,m_pct,chemistry_source,cu_mg_kg,cr_mg_kg,cu_uncertainty,cr_uncertainty,bulk_density_kg_dm3,sand_g_kg,silt_g_kg,clay_g_kg
+p1_pre_1,p1,pre,1,e1,0,28,FALSE,5,11,6,2.9,11,6,11,0,19.9,30.9,64,0,lab_report,7.19,44.9395,1.0785,6.7409,1.32,871.36,82.64,46
+p1_pre_2,p1,pre,2,e2,28,41,FALSE,2,7,4.6,1,4,2,11,8,7,18,39,53,lab_report,4.33,37.0829,0.6495,5.5624,1.655,854.01,100.66,45.33
+p1_pre_3,p1,pre,3,ebt,41,50,FALSE,2,8,4.7,1.8,8,4,15,9,13.8,28.8,48,39,lab_report,5.01,43.1023,0.7515,6.4653,1.562,736.69,111.97,151.33
+p1_pre_4,p1,pre,4,bt1,50,134,FALSE,2,9,5,1.2,15,9,18,7,25.2,43.2,58,22,lab_report,8.82,61.0652,1.323,9.1598,1.597,621.96,126.03,252
+p1_pre_5,p1,pre,5,bt2,134,150,TRUE,2,8,4.7,1,12,10,18,12,23,41,56,34,lab_report,8.14,57.5627,1.221,8.6344,1.489,648.47,112.2,239.33
+p2_pre_1,p2,pre,1,e1,0,8,FALSE,45,18,5.8,8.2,42,28,15,0,78.2,93.2,84,0,lab_report,5.7389,8.5967,0.8608,1.2895,1.625,677.49,151.18,171.33
+p2_pre_2,p2,pre,2,e2,8,21,FALSE,78,25,5.8,8.5,55,28,15,0,91.5,106.5,86,0,lab_report,6.8527,7.4699,1.0279,1.1205,1.425,715.1,108.9,176
+p2_pre_3,p2,pre,3,bt,21,52,TRUE,13,8,6,7.5,45,25,12,0,77.5,89.5,87,0,lab_report,7.7482,12.9169,1.1622,1.9375,1.55,642.53,139.47,218
+p1_post_1,p1,post,1,ap,0,15,FALSE,3,11,4.9,1.7,8,3,13,1,12.7,25.7,49,7,lab_report,9.57,38.9377,NA,5.8406,NA,NA,NA,NA
+p1_post_2,p1,post,2,bt,15,50,FALSE,3,13,4.6,2,8,3,15,2,13,28,46,13,lab_report,8.39,58.5398,1.2585,8.781,NA,NA,NA,NA
+p1_post_3,p1,post,3,e,50,NA,TRUE,1,10,4.5,1.3,17,5,25,14,23.3,48.3,48,38,lab_report,8.15,49.6749,1.2225,7.4512,NA,NA,NA,NA
+p2_post_1,p2,post,1,ap,0,24,FALSE,222,38,6,9.5,96,35,16,0,140.5,156.5,90,0,lab_report,7.1652,11.1749,1.0748,1.6762,NA,NA,NA,NA

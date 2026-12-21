@@ -1,0 +1,9 @@
+sample_id,profile,period,layer_order,layer,depth_top_cm,depth_bottom_cm,bottom_open,colour_moist,munsell_moist,colour_dry,munsell_dry,boundary,structure_type,structure_size,structure_grade,pore_size,pore_quantity,consistence_dry,consistence_moist,consistence_wet
+p1_pre_1,p1,pre,1,e1,0,28,FALSE,dark_brown,7.5yr_3_4,brown,7.5yr_4_4,clear_and_smooth,angular_blocky,medium,weak,medium,many,soft,very_friable,non_plastic_and_non_sticky
+p1_pre_2,p1,pre,2,e2,28,41,FALSE,dark_brown,7.5yr_3_4,strong_brown,7.5yr_4_6,clear_and_smooth,subangular_blocky,coarse,weak,fine,many,soft,very_friable,non_plastic_and_non_sticky
+p1_pre_3,p1,pre,3,ebt,41,50,FALSE,dark_reddish_brown,5yr_3_4,yellowish_red,5yr_4_6,clear_and_smooth,angular_blocky,fine,moderate,medium,many,hard,very_friable,slightly_plastic_and_slightly_sticky
+p1_pre_4,p1,pre,4,bt1,50,134,FALSE,dark_red,2.5yr_3_6,yellowish_red,5yr_4_5,clear_and_smooth,angular_blocky,fine,strong,very_fine,common,hard,very_friable,plastic_and_sticky
+p1_pre_5,p1,pre,5,bt2,134,150,TRUE,dark_red,2.5yr_3_6,red,2.5yr_4_8,clear_and_smooth,angular_blocky,fine,strong,very_fine,common,soft,very_friable,plastic_and_sticky
+p2_pre_1,p2,pre,1,e1,0,8,FALSE,dark_reddish_brown,5yr_3_3,dark_reddish_brown,5yr_3_3,clear_and_smooth,angular_blocky,medium,moderate,very_fine,common,slightly_hard,very_friable,slightly_plastic_and_slightly_sticky
+p2_pre_2,p2,pre,2,e2,8,21,FALSE,dark_brown,7.5yr_3_4,dark_brown,7.5yr_3_4,clear_and_wavy,subangular_blocky,medium,moderate,very_fine,many,soft,very_friable,non_plastic_and_non_sticky
+p2_pre_3,p2,pre,3,bt,21,52,TRUE,dark_reddish_brown,5yr_3_4,dark_reddish_brown,5yr_3_4,clear_and_smooth,subangular_blocky,fine,moderate,very_fine,many,hard,friable,plastic_and_sticky

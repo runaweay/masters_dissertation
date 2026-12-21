@@ -1,0 +1,11 @@
+sample_id,profile,period,layer_order,layer,depth_top_cm,depth_bottom_cm,bottom_open,texture_class,bulk_density_kg_dm3,bulk_density_source,sand_g_kg,silt_g_kg,clay_g_kg,n_replicates
+p1_pre_1,p1,pre,1,e1,0,28,FALSE,sand,1.32,lab_sheet,871.36,82.64,46,3
+p1_pre_2,p1,pre,2,e2,28,41,FALSE,loamy_sand,1.655,lab_sheet,854.01,100.66,45.33,3
+p1_pre_3,p1,pre,3,ebt,41,50,FALSE,sandy_loam,1.562,lab_sheet,736.69,111.97,151.33,3
+p1_pre_4,p1,pre,4,bt1,50,134,FALSE,sandy_clay_loam,1.597,lab_sheet,621.96,126.03,252,2
+p1_pre_5,p1,pre,5,bt2,134,150,TRUE,sandy_clay_loam,1.489,lab_sheet,648.47,112.2,239.33,3
+p2_pre_1,p2,pre,1,e1,0,8,FALSE,sandy_loam,1.625,lab_sheet,677.49,151.18,171.33,3
+p2_pre_2,p2,pre,2,e2,8,21,FALSE,sandy_loam,1.425,lab_sheet,715.1,108.9,176,2
+p2_pre_3,p2,pre,3,bt,21,52,TRUE,sandy_clay_loam,1.55,lab_sheet,642.53,139.47,218,3
+p3_pre_1,p3,pre,1,c1,0,22,FALSE,sandy_loam,1.79,spreadsheet,NA,NA,NA,NA
+p3_pre_2,p3,pre,2,c2,22,43,FALSE,sandy_loam,1.32,spreadsheet,NA,NA,NA,NA

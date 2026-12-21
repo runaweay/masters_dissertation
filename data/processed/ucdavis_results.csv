@@ -1,0 +1,42 @@
+work_request,sample,horizon,variable,unit,method,mdl,value,below_mdl,n_analyses
+26M014,p1_post,ap,as,mg_kg,SOP 396.2 (total),0.1,0.95,FALSE,2
+26M014,p1_post,ap,cd,mg_kg,SOP 391.1 (HNO3:HCl),1,NA,TRUE,2
+26M014,p1_post,ap,cr,mg_kg,SOP 391.01 (HNO3:HCl),1,67.5,FALSE,2
+26M014,p1_post,ap,cu,mg_kg,SOP 391.01 (HNO3:HCl),1,9,FALSE,2
+26M014,p1_post,ap,pb,mg_kg,SOP 391.01 (HNO3:HCl),1,6.5,FALSE,2
+26S026,natural,o,ca,cmolc_kg,SOP 360.5,0.01,1.57,FALSE,1
+26S026,natural,o,cec_estimated,cmolc_kg,SOP 360.5,0.04,2.7,FALSE,1
+26S026,natural,o,k,cmolc_kg,SOP 360.05,0.01,0.22,FALSE,1
+26S026,natural,o,mg,cmolc_kg,SOP 360.05,0.01,0.9,FALSE,1
+26S026,natural,o,na,cmolc_kg,SOP 360.05,0.01,NA,TRUE,1
+26S026,natural,o,no3_n,mg_kg,SOP 312.4,0.1,11.92,FALSE,1
+26S026,natural,o,olsen_p,mg_kg,SOP 340.3,1,3.4,FALSE,1
+26S026,natural,o,om_loi,pct,SOP 415.4,0.05,2.46,FALSE,1
+26S026,natural,o,ph,unitless,SOP 205.3,0.01,5.04,FALSE,1
+26S026,natural,a,ca,cmolc_kg,SOP 360.5,0.01,1.39,FALSE,1
+26S026,natural,a,cec_estimated,cmolc_kg,SOP 360.5,0.04,2.57,FALSE,1
+26S026,natural,a,k,cmolc_kg,SOP 360.05,0.01,0.17,FALSE,1
+26S026,natural,a,mg,cmolc_kg,SOP 360.05,0.01,1,FALSE,1
+26S026,natural,a,na,cmolc_kg,SOP 360.05,0.01,NA,TRUE,1
+26S026,natural,a,no3_n,mg_kg,SOP 312.4,0.1,7.07,FALSE,1
+26S026,natural,a,olsen_p,mg_kg,SOP 340.3,1,NA,TRUE,1
+26S026,natural,a,om_loi,pct,SOP 415.4,0.05,2.21,FALSE,1
+26S026,natural,a,ph,unitless,SOP 205.3,0.01,5.04,FALSE,1
+26S026,natural,ae,ca,cmolc_kg,SOP 360.5,0.01,0.61,FALSE,2
+26S026,natural,ae,cec_estimated,cmolc_kg,SOP 360.5,0.04,1.16,FALSE,2
+26S026,natural,ae,k,cmolc_kg,SOP 360.05,0.01,0.08,FALSE,2
+26S026,natural,ae,mg,cmolc_kg,SOP 360.05,0.01,0.46499999999999997,FALSE,2
+26S026,natural,ae,na,cmolc_kg,SOP 360.05,0.01,NA,TRUE,2
+26S026,natural,ae,no3_n,mg_kg,SOP 312.4,0.1,1.07,FALSE,1
+26S026,natural,ae,olsen_p,mg_kg,SOP 340.3,1,NA,TRUE,1
+26S026,natural,ae,om_loi,pct,SOP 415.4,0.05,0.73,FALSE,2
+26S026,natural,ae,ph,unitless,SOP 205.3,0.01,5.365,FALSE,2
+26S026,natural,bt,ca,cmolc_kg,SOP 360.5,0.01,1.99,FALSE,2
+26S026,natural,bt,cec_estimated,cmolc_kg,SOP 360.5,0.04,3.605,FALSE,2
+26S026,natural,bt,k,cmolc_kg,SOP 360.05,0.01,0.11,FALSE,2
+26S026,natural,bt,mg,cmolc_kg,SOP 360.05,0.01,1.495,FALSE,2
+26S026,natural,bt,na,cmolc_kg,SOP 360.05,0.01,0.015,FALSE,2
+26S026,natural,bt,no3_n,mg_kg,SOP 312.4,0.1,1.14,FALSE,1
+26S026,natural,bt,olsen_p,mg_kg,SOP 340.3,1,NA,TRUE,1
+26S026,natural,bt,om_loi,pct,SOP 415.4,0.05,1.81,FALSE,2
+26S026,natural,bt,ph,unitless,SOP 205.3,0.01,4.92,FALSE,2
