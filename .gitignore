@@ -1,0 +1,19 @@
+# RStudio / R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# macOS
+.DS_Store
+
+# Quarto
+/*_files/
+/scripts/*_files/
+.quarto/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Lab reports (contain personal data: CPF, address and phone of the client)
+data/raw/lab_reports/
