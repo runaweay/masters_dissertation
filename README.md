@@ -21,7 +21,7 @@ This is an exploratory analysis of the data from my master's dissertation, "Cara
 - [How to cite](#how-to-cite)
 - [License](#license)
 
-## ❓ Exploratory questions {#exploratory-questions}
+## ❓ Exploratory questions
 
 1.  Which PTMs (As, Cd, Pb, Cu and Cr) are present in the soils, and do they exceed the São Paulo state guideline values (Cetesb) or the geochemical background of sandstone soils?
 2.  How do the contents compare with the published reference values, and do the two laboratories agree on the same sample?
@@ -30,7 +30,7 @@ This is an exploratory analysis of the data from my master's dissertation, "Cara
 5.  Which morphological and physico-chemical marks of tillage (compaction, buried organic matter, weak textural gradient) do the Anthrosols carry?
 6.  How toxic is Cd to *Oppia nitens* in each soil, and is the toxicity related to soil properties?
 
-## 🧪 Where the data come from {#where-the-data-come-from}
+## 🧪 Where the data come from
 
 Fieldwork and laboratory analyses were carried out for the dissertation, in the Timburi EPA (Presidente Prudente, São Paulo, Brazil), on soils developed from the Adamantina sandstone. The toxicity tests, the fertility of the native forest soil and a check of the metals of one sample were done at UC Davis in 2025, during an exchange in the laboratory of Prof. Olukayode Jegede.
 
@@ -65,7 +65,7 @@ masters_dissertation/
 └── LICENSE             #MIT (code); data and figures under CC BY 4.0
 ```
 
-## 📖 Data dictionary {#data-dictionary}
+## 📖 Data dictionary
 
 All tables are joined by `sample_id`, in the format `profile_period_order` (e.g. `p1_pre_3`). Text values are lowercase with `_` instead of spaces. Missing values = `NA`.
 
@@ -99,18 +99,18 @@ All tables are joined by `sample_id`, in the format `profile_period_order` (e.g.
 | `layer` | categorical | \- | horizon name in lowercase (e1, ebt, bt1, ap...) | no |
 | `depth_top_cm`, `depth_bottom_cm` | numeric | cm | 0 - 150 | `depth_bottom_cm` yes (open layer) |
 | `bottom_open` | logical | \- | TRUE = the layer continues below ("+" in the field description) | no |
-| `p_resin_mg_dm3` | numeric | mg/dm³ | ≥ 0 | yes (P3 none) |
-| `om_g_dm3` | numeric | g/dm³ | ≥ 0 | no |
+| `p_resin_mg_dm3` | numeric | mg/dm^3^ | ≥ 0 | yes (P3 none) |
+| `om_g_dm3` | numeric | g/dm^3^ | ≥ 0 | no |
 | `ph_cacl2` | numeric | \- | 3 - 8 | no |
-| `k_`, `ca_`, `mg_`, `h_al_mmolc_dm3` | numeric | mmolc/dm³ | ≥ 0 | no |
-| `al_mmolc_dm3` | numeric | mmolc/dm³ | ≥ 0 | no |
-| `sb_mmolc_dm3` | numeric | mmolc/dm³ | = K + Ca + Mg | no |
-| `cec_mmolc_dm3` | numeric | mmolc/dm³ | = SB + (H+Al) | no |
+| `k_`, `ca_`, `mg_`, `h_al_mmolc_dm3` | numeric | mmol~c~/dm^3^ | ≥ 0 | no |
+| `al_mmolc_dm3` | numeric | mmol~c~/dm^3^ | ≥ 0 | no |
+| `sb_mmolc_dm3` | numeric | mmol~c~/dm^3^ | = K + Ca + Mg | no |
+| `cec_mmolc_dm3` | numeric | mmol~c~/dm^3^ | = SB + (H+Al) | no |
 | `v_pct` | numeric | \% | 0 - 100; = 100 × SB / CEC | no |
 | `m_pct` | numeric | \% | 0 - 100; = 100 × Al / (SB + Al) | yes (as `al_mmolc_dm3`) |
 | `chemistry_source` | categorical | \- | lab_report or spreadsheet | no |
 | `texture_class` | categorical | \- | sand, loamy_sand, sandy_loam, sandy_clay_loam | no |
-| `bulk_density_kg_dm3` | numeric | kg/dm³ | 1.0 - 1.9; = soil mass / ring volume | no |
+| `bulk_density_kg_dm3` | numeric | kg/dm^3^ | 1.0 - 1.9; = soil mass / ring volume | no |
 | `bulk_density_source` | categorical | \- | lab_sheet or spreadsheet (P3) | no |
 | `sand_`, `silt_`, `clay_g_kg` | numeric | g/kg | the three add up to 1000; mean of the replicates used | yes (P3 not analysed) |
 | `n_replicates` | integer | \- | replicates in the mean (2 or 3) | yes (P3) |
@@ -124,13 +124,13 @@ All tables are joined by `sample_id`, in the format `profile_period_order` (e.g.
 | `below_limit` | logical | \- | TRUE = reported as "\<0.1000" | no |
 | `lod_reported`, `loq_reported`, `uncertainty` | numeric | mg/kg | as reported by the laboratory | yes (Cu of P1 in the original reports; Cu uncertainty of `p1_post_1`) |
 
-## ✅ Data validation {#data-validation}
+## ✅ Data validation
 
 `validate_soils()` (`scripts/functions.R`) checks the chemistry table against this dictionary, with a unique `sample_id`, valid `profile` and `period`, pH between 3 and 8, V between 0 and 100% and SB = K + Ca + Mg. `flag_rows()` applies the same rules row by row and adds a `flag` column (TRUE = the row breaks a rule) and a `reason` column. Both run in `01_prepare_data.R` and at the start of the report.
 
 The transcriptions were checked before use. Each fertility report was confirmed through its own internal consistency, since SB, CEC, V, Ca/CEC, Mg/CEC and m have to add up, and the metal results were compared with the spreadsheet with a tolerance of 0.01 mg/kg. Particle size and bulk density are recalculated in the script from the raw weights of the laboratory worksheets and checked against the published tables. Values below the detection limit stay as NA with `below_limit = TRUE`, with nothing imputed, and the replicates that the laboratory left out of its own means are kept in `soil_particle_size_replicates.csv` with `used_in_mean = FALSE`.
 
-## 🔁 Reproducibility {#reproducibility}
+## 🔁 Reproducibility
 
 Developed with R 4.6.2 and Quarto. Package versions are recorded in `renv.lock`; the main ones are tidyverse, readxl, munsell, drc and knitr.
 
@@ -152,9 +152,9 @@ Developed with R 4.6.2 and Quarto. Package versions are recorded in `renv.lock`;
 
 7.  In the Terminal, run `quarto render`: validates the data again and builds the report in `docs/`, published with GitHub Pages.
 
-## 👾 Use of artificial intelligence {#use-of-artificial-intelligence}
+## 👾 Use of artificial intelligence
 
-I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcribe the lab reports, check both against the dissertation, write the scripts, translate the project into English and organize the repository, and as support to draft texts. I reviewed and adjusted all the content, and the analysis decisions are my own.
+I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcribe the lab reports, organize the repository, and as support to draft texts. I reviewed and adjusted all the content, and the analysis decisions are my own.
 
 ## 🙌 Credits {#credits}
 
