@@ -1,0 +1,61 @@
+work_request,sample,horizon,duplicate,variable,result,unit,below_mdl,mdl,method,analysis_date
+26S026,natural,ae,FALSE,no3_n,1.07,mg_kg,FALSE,0.10,SOP 312.4,2025-08-14
+26S026,natural,o,FALSE,no3_n,11.92,mg_kg,FALSE,0.10,SOP 312.4,2025-08-14
+26S026,natural,a,FALSE,no3_n,7.07,mg_kg,FALSE,0.10,SOP 312.4,2025-08-14
+26S026,natural,bt,FALSE,no3_n,1.14,mg_kg,FALSE,0.10,SOP 312.4,2025-08-14
+26S026,natural,ae,FALSE,olsen_p,NA,mg_kg,TRUE,1.0,SOP 340.3,2025-08-15
+26S026,natural,o,FALSE,olsen_p,3.4,mg_kg,FALSE,1.0,SOP 340.3,2025-08-15
+26S026,natural,a,FALSE,olsen_p,NA,mg_kg,TRUE,1.0,SOP 340.3,2025-08-15
+26S026,natural,bt,FALSE,olsen_p,NA,mg_kg,TRUE,1.0,SOP 340.3,2025-08-15
+26S026,natural,ae,FALSE,k,0.08,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,ae,TRUE,k,0.08,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,o,FALSE,k,0.22,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,a,FALSE,k,0.17,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,bt,FALSE,k,0.11,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,bt,TRUE,k,0.11,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,ae,FALSE,na,NA,cmolc_kg,TRUE,0.01,SOP 360.05,2025-09-09
+26S026,natural,ae,TRUE,na,NA,cmolc_kg,TRUE,0.01,SOP 360.05,2025-09-09
+26S026,natural,o,FALSE,na,NA,cmolc_kg,TRUE,0.01,SOP 360.05,2025-09-09
+26S026,natural,a,FALSE,na,NA,cmolc_kg,TRUE,0.01,SOP 360.05,2025-09-09
+26S026,natural,bt,FALSE,na,0.02,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,bt,TRUE,na,0.01,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,ae,FALSE,ca,0.62,cmolc_kg,FALSE,0.01,SOP 360.5,2025-09-09
+26S026,natural,ae,TRUE,ca,0.60,cmolc_kg,FALSE,0.01,SOP 360.5,2025-09-09
+26S026,natural,o,FALSE,ca,1.57,cmolc_kg,FALSE,0.01,SOP 360.5,2025-09-09
+26S026,natural,a,FALSE,ca,1.39,cmolc_kg,FALSE,0.01,SOP 360.5,2025-09-09
+26S026,natural,bt,FALSE,ca,1.99,cmolc_kg,FALSE,0.01,SOP 360.5,2025-09-09
+26S026,natural,bt,TRUE,ca,1.99,cmolc_kg,FALSE,0.01,SOP 360.5,2025-09-09
+26S026,natural,ae,FALSE,mg,0.47,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,ae,TRUE,mg,0.46,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,o,FALSE,mg,0.90,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,a,FALSE,mg,1.00,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,bt,FALSE,mg,1.50,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,bt,TRUE,mg,1.49,cmolc_kg,FALSE,0.01,SOP 360.05,2025-09-09
+26S026,natural,ae,FALSE,cec_estimated,1.18,cmolc_kg,FALSE,0.04,SOP 360.5,2025-09-09
+26S026,natural,ae,TRUE,cec_estimated,1.14,cmolc_kg,FALSE,0.04,SOP 360.5,2025-09-09
+26S026,natural,o,FALSE,cec_estimated,2.70,cmolc_kg,FALSE,0.04,SOP 360.5,2025-09-09
+26S026,natural,a,FALSE,cec_estimated,2.57,cmolc_kg,FALSE,0.04,SOP 360.5,2025-09-09
+26S026,natural,bt,FALSE,cec_estimated,3.62,cmolc_kg,FALSE,0.04,SOP 360.5,2025-09-09
+26S026,natural,bt,TRUE,cec_estimated,3.59,cmolc_kg,FALSE,0.04,SOP 360.5,2025-09-09
+26S026,natural,ae,FALSE,om_loi,0.72,pct,FALSE,0.05,SOP 415.4,2025-08-25
+26S026,natural,ae,TRUE,om_loi,0.74,pct,FALSE,0.05,SOP 415.4,2025-08-25
+26S026,natural,o,FALSE,om_loi,2.46,pct,FALSE,0.05,SOP 415.4,2025-08-25
+26S026,natural,a,FALSE,om_loi,2.21,pct,FALSE,0.05,SOP 415.4,2025-08-25
+26S026,natural,bt,FALSE,om_loi,1.79,pct,FALSE,0.05,SOP 415.4,2025-08-25
+26S026,natural,bt,TRUE,om_loi,1.83,pct,FALSE,0.05,SOP 415.4,2025-08-25
+26S026,natural,ae,FALSE,ph,5.36,unitless,FALSE,0.01,SOP 205.3,2025-09-12
+26S026,natural,ae,TRUE,ph,5.37,unitless,FALSE,0.01,SOP 205.3,2025-09-12
+26S026,natural,o,FALSE,ph,5.04,unitless,FALSE,0.01,SOP 205.3,2025-09-12
+26S026,natural,a,FALSE,ph,5.04,unitless,FALSE,0.01,SOP 205.3,2025-09-12
+26S026,natural,bt,FALSE,ph,4.94,unitless,FALSE,0.01,SOP 205.3,2025-09-12
+26S026,natural,bt,TRUE,ph,4.90,unitless,FALSE,0.01,SOP 205.3,2025-09-12
+26M014,p1_post,ap,FALSE,as,0.95,mg_kg,FALSE,0.10,SOP 396.2 (total),2025-10-21
+26M014,p1_post,ap,TRUE,as,0.95,mg_kg,FALSE,0.10,SOP 396.2 (total),2025-10-21
+26M014,p1_post,ap,FALSE,cd,NA,mg_kg,TRUE,1,SOP 391.1 (HNO3:HCl),2025-10-03
+26M014,p1_post,ap,TRUE,cd,NA,mg_kg,TRUE,1,SOP 391.1 (HNO3:HCl),2025-10-03
+26M014,p1_post,ap,FALSE,cr,68,mg_kg,FALSE,1,SOP 391.01 (HNO3:HCl),2025-10-03
+26M014,p1_post,ap,TRUE,cr,67,mg_kg,FALSE,1,SOP 391.01 (HNO3:HCl),2025-10-03
+26M014,p1_post,ap,FALSE,pb,7,mg_kg,FALSE,1,SOP 391.01 (HNO3:HCl),2025-10-03
+26M014,p1_post,ap,TRUE,pb,6,mg_kg,FALSE,1,SOP 391.01 (HNO3:HCl),2025-10-03
+26M014,p1_post,ap,FALSE,cu,9,mg_kg,FALSE,1,SOP 391.01 (HNO3:HCl),2025-10-03
+26M014,p1_post,ap,TRUE,cu,9,mg_kg,FALSE,1,SOP 391.01 (HNO3:HCl),2025-10-03
