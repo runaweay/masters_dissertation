@@ -21,6 +21,8 @@ This is an exploratory analysis of the data from my master's dissertation, "Cara
 - [How to cite](#how-to-cite)
 - [License](#license)
 
+<a id="exploratory-questions"></a>
+
 ## ❓ Exploratory questions
 
 1.  Which PTMs (As, Cd, Pb, Cu and Cr) are present in the soils, and do they exceed the São Paulo state guideline values (Cetesb) or the geochemical background of sandstone soils?
@@ -29,6 +31,8 @@ This is an exploratory analysis of the data from my master's dissertation, "Cara
 4.  Did metal contents change after one crop cycle beyond the analytical uncertainty?
 5.  Which morphological and physico-chemical marks of tillage (compaction, buried organic matter, weak textural gradient) do the Anthrosols carry?
 6.  How toxic is Cd to *Oppia nitens* in each soil, and is the toxicity related to soil properties?
+
+<a id="where-the-data-come-from"></a>
 
 ## 🧪 Where the data come from
 
@@ -40,7 +44,9 @@ Fieldwork and laboratory analyses were carried out for the dissertation, in the 
 - **Mite tests**: `data/raw/mites/` holds the reproduction test (OECD 232, 28 days, 15 adults per replicate, Cd 0 to 1200 mg/kg), the growth test by colour of the mites (Jegede et al. 2023, days 0 to 14, Cd 0, 200 and 400 mg/kg, in two versions of the file) and the water holding capacity of the soils used.
 - **Lab reports**: the PDFs are kept locally in `data/raw/lab_reports/` and are not published, since they carry personal data of the client. The transcribed tables keep every reported value with its report number or validation key and its dates.
 
-## 📁 Repository structure {#repository-structure}
+<a id="repository-structure"></a>
+
+## 📁 Repository structure
 
 ```         
 masters_dissertation/
@@ -64,6 +70,8 @@ masters_dissertation/
 ├── renv/, renv.lock    #package versions
 └── LICENSE             #MIT (code); data and figures under CC BY 4.0
 ```
+
+<a id="data-dictionary"></a>
 
 ## 📖 Data dictionary
 
@@ -99,18 +107,18 @@ All tables are joined by `sample_id`, in the format `profile_period_order` (e.g.
 | `layer` | categorical | \- | horizon name in lowercase (e1, ebt, bt1, ap...) | no |
 | `depth_top_cm`, `depth_bottom_cm` | numeric | cm | 0 - 150 | `depth_bottom_cm` yes (open layer) |
 | `bottom_open` | logical | \- | TRUE = the layer continues below ("+" in the field description) | no |
-| `p_resin_mg_dm3` | numeric | mg/dm^3^ | ≥ 0 | yes (P3 none) |
-| `om_g_dm3` | numeric | g/dm^3^ | ≥ 0 | no |
+| `p_resin_mg_dm3` | numeric | mg/dm³ | ≥ 0 | yes (P3 none) |
+| `om_g_dm3` | numeric | g/dm³ | ≥ 0 | no |
 | `ph_cacl2` | numeric | \- | 3 - 8 | no |
-| `k_`, `ca_`, `mg_`, `h_al_mmolc_dm3` | numeric | mmol~c~/dm^3^ | ≥ 0 | no |
-| `al_mmolc_dm3` | numeric | mmol~c~/dm^3^ | ≥ 0 | no |
-| `sb_mmolc_dm3` | numeric | mmol~c~/dm^3^ | = K + Ca + Mg | no |
-| `cec_mmolc_dm3` | numeric | mmol~c~/dm^3^ | = SB + (H+Al) | no |
+| `k_`, `ca_`, `mg_`, `h_al_mmolc_dm3` | numeric | mmolc/dm³ | ≥ 0 | no |
+| `al_mmolc_dm3` | numeric | mmolc/dm³ | ≥ 0 | no |
+| `sb_mmolc_dm3` | numeric | mmolc/dm³ | = K + Ca + Mg | no |
+| `cec_mmolc_dm3` | numeric | mmolc/dm³ | = SB + (H+Al) | no |
 | `v_pct` | numeric | \% | 0 - 100; = 100 × SB / CEC | no |
 | `m_pct` | numeric | \% | 0 - 100; = 100 × Al / (SB + Al) | yes (as `al_mmolc_dm3`) |
 | `chemistry_source` | categorical | \- | lab_report or spreadsheet | no |
 | `texture_class` | categorical | \- | sand, loamy_sand, sandy_loam, sandy_clay_loam | no |
-| `bulk_density_kg_dm3` | numeric | kg/dm^3^ | 1.0 - 1.9; = soil mass / ring volume | no |
+| `bulk_density_kg_dm3` | numeric | kg/dm³ | 1.0 - 1.9; = soil mass / ring volume | no |
 | `bulk_density_source` | categorical | \- | lab_sheet or spreadsheet (P3) | no |
 | `sand_`, `silt_`, `clay_g_kg` | numeric | g/kg | the three add up to 1000; mean of the replicates used | yes (P3 not analysed) |
 | `n_replicates` | integer | \- | replicates in the mean (2 or 3) | yes (P3) |
@@ -124,11 +132,15 @@ All tables are joined by `sample_id`, in the format `profile_period_order` (e.g.
 | `below_limit` | logical | \- | TRUE = reported as "\<0.1000" | no |
 | `lod_reported`, `loq_reported`, `uncertainty` | numeric | mg/kg | as reported by the laboratory | yes (Cu of P1 in the original reports; Cu uncertainty of `p1_post_1`) |
 
+<a id="data-validation"></a>
+
 ## ✅ Data validation
 
 `validate_soils()` (`scripts/functions.R`) checks the chemistry table against this dictionary, with a unique `sample_id`, valid `profile` and `period`, pH between 3 and 8, V between 0 and 100% and SB = K + Ca + Mg. `flag_rows()` applies the same rules row by row and adds a `flag` column (TRUE = the row breaks a rule) and a `reason` column. Both run in `01_prepare_data.R` and at the start of the report.
 
 The transcriptions were checked before use. Each fertility report was confirmed through its own internal consistency, since SB, CEC, V, Ca/CEC, Mg/CEC and m have to add up, and the metal results were compared with the spreadsheet with a tolerance of 0.01 mg/kg. Particle size and bulk density are recalculated in the script from the raw weights of the laboratory worksheets and checked against the published tables. Values below the detection limit stay as NA with `below_limit = TRUE`, with nothing imputed, and the replicates that the laboratory left out of its own means are kept in `soil_particle_size_replicates.csv` with `used_in_mean = FALSE`.
+
+<a id="reproducibility"></a>
 
 ## 🔁 Reproducibility
 
@@ -152,11 +164,15 @@ Developed with R 4.6.2 and Quarto. Package versions are recorded in `renv.lock`;
 
 7.  In the Terminal, run `quarto render`: validates the data again and builds the report in `docs/`, published with GitHub Pages.
 
+<a id="use-of-artificial-intelligence"></a>
+
 ## 👾 Use of artificial intelligence
 
 I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcribe the lab reports, organize the repository, and as support to draft texts. I reviewed and adjusted all the content, and the analysis decisions are my own.
 
-## 🙌 Credits {#credits}
+<a id="credits"></a>
+
+## 🙌 Credits
 
 - Prof. Dr. João Osvaldo Rodrigues Nunes, advisor of the master's dissertation, and FAPESP, for the funding.
 - Prof. Sara Acevedo, for the course *Visualización de datos medioambientales con R*, its materials and examples.
@@ -165,12 +181,16 @@ I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcrib
 - Okabe-Ito colour palette, colourblind-friendly.
 - R packages: tidyverse, readxl, munsell, drc, knitr and renv; report built with Quarto.
 
-## 📝 How to cite {#how-to-cite}
+<a id="how-to-cite"></a>
+
+## 📝 How to cite
 
 Moreno, M. S. (2026). *Potentially toxic metals in Anthrosols of the Timburi EPA* \[Software and data\]. GitHub. https://github.com/runaweay/masters_dissertation
 
 For the original study, cite the dissertation: Moreno, M. S. (2026). *Caracterização de metais potencialmente tóxicos em Antropossolos na APA do Timburi, Presidente Prudente/SP: implicações para o Antropoceno* \[Master's dissertation, Universidade Estadual Paulista\]. FCT/UNESP.
 
-## ⚖️ License {#license}
+<a id="license"></a>
+
+## ⚖️ License
 
 The code is released under the [MIT License](LICENSE). The data in `data/` and the figures are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): they can be reused with credit to Mariana dos Santos Moreno (@runaweay).
