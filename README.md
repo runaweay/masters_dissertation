@@ -35,16 +35,16 @@ This is an exploratory analysis of the data from my master's dissertation, "Cara
 Fieldwork and laboratory analyses were carried out for the dissertation, in the Timburi EPA (Presidente Prudente, São Paulo, Brazil), on soils developed from the Adamantina sandstone. The toxicity tests, the fertility of the native forest soil and a check of the metals of one sample were done at UC Davis in 2025, during an exchange in the laboratory of Prof. Olukayode Jegede.
 
 - **Sampling design**: two trenches in areas where sweet potato is grown, P1 on the hilltop and P2 on the upper slope, about 1.8 km apart. Each trench was opened before (P1 on 2024-02-12, P2 on 2024-04-13) and after the crop cycle (P1 on 2024-09-29, P2 on 2024-08-17), with one sample per layer identified in the field. A third profile (P3, lower slope) was only sampled before cropping, for the ecotoxicological tests, and is kept in the chemistry and physics tables only.
-- **Laboratory methods**: fertility by ion exchange resin, organic matter by sulfochromic oxidation and pH in CaCl₂ (Laboratório de Fertilidade do Solo, Ilha Solteira); bulk density by the core method and particle size by the pipette method, before cropping only (LabSolos, FCT/UNESP); As, Cd, Pb, Cu and Cr by acid digestion (USEPA 3050B) and ICP-OES (LABB, Blumenau).
-- **Original files**: `data/raw/brazilian_soils_characteristics.xlsx`, with several tables stacked in each sheet, and the laboratory reports, transcribed in `data/raw/metals_lab_results.csv` (one PDF per sample, plus corrected versions for P1) and `data/raw/chemistry_lab_results.csv` (fertility reports of every sample of P1, P2 and P3). Particle size comes from the pipette method worksheet of the laboratory (`data/raw/particle_size_lab_worksheet.xlsx`), with the raw weights of three replicates per layer, and bulk density from the laboratory core sheet, transcribed in `data/raw/bulk_density_lab_sheet.csv` (ring volume and weights of one core per layer). `scripts/01_prepare_data.R` reads all of them and writes the tidy tables. Metals and chemistry come from the reports, particle size and bulk density are recalculated from the laboratory sheets, and the spreadsheet is used as a check. The morphology of P2 was not correct in the spreadsheet and was copied from the dissertation (Quadro 17).
-- **UC Davis analyses**: fertility of four horizons of the native forest soil (O, A, AE, Bt) and metals of the Ap layer of P1 after cropping, analysed by the UC Davis Analytical Laboratory and transcribed in `data/raw/ucdavis_lab_results.csv`. The metals are of the same sample the Brazilian laboratory analysed, run there to check whether the two laboratories agreed, so they are a comparison between laboratories and not a background value.
-- **Mite tests**: `data/raw/mites/` holds the reproduction test (`reproduction_test.xlsx`, OECD 232, 28 days, 15 adults per replicate, Cd 0 to 1200 mg/kg), the growth test by colour of the mites (`growth_colour_calculation.xlsx`, Jegede et al. 2023, days 0 to 14, Cd 0, 200 and 400 mg/kg; `growth_colour_updated.xlsx` is a later version, see issue 18) and the water holding capacity of the soils used (`water_holding_capacity.xlsx`).
-- **Lab reports**: the PDFs are kept locally in `data/raw/lab_reports/` (`metals/original/`, `metals/corrected/`, `chemistry/`, `physics/` and `ucdavis/`, named by `sample_id`) but are not published, since they contain personal data of the client. The two transcribed tables keep every reported value with its report number or validation key and dates. The fertility reports are scanned images, so they were transcribed by reading and checked through their internal consistency (SB, CEC, V, Ca/CEC, Mg/CEC and m all add up) and against the spreadsheet. Every sample of every profile now comes from a report.
+- **Laboratory methods**: described in the [Methods of the report](https://runaweay.github.io/masters_dissertation/#methods). In short, fertility, particle size and bulk density in Brazil, metals by USEPA 3050B and ICP-OES, and the mite tests and the fertility of the native forest soil at UC Davis.
+- **Original files**: the dissertation spreadsheet (`data/raw/brazilian_soils_characteristics.xlsx`), the laboratory reports transcribed in `data/raw/metals_lab_results.csv` and `data/raw/chemistry_lab_results.csv`, the pipette worksheet with the raw weights of three replicates per layer (`data/raw/particle_size_lab_worksheet.xlsx`), the core sheet for bulk density (`data/raw/bulk_density_lab_sheet.csv`) and the UC Davis results (`data/raw/ucdavis_lab_results.csv`). `scripts/01_prepare_data.R` reads all of them and writes the tidy tables, taking metals and chemistry from the reports, recalculating particle size and bulk density from the laboratory sheets and using the spreadsheet as a check.
+- **Mite tests**: `data/raw/mites/` holds the reproduction test (OECD 232, 28 days, 15 adults per replicate, Cd 0 to 1200 mg/kg), the growth test by colour of the mites (Jegede et al. 2023, days 0 to 14, Cd 0, 200 and 400 mg/kg, in two versions of the file) and the water holding capacity of the soils used.
+- **Lab reports**: the PDFs are kept locally in `data/raw/lab_reports/` and are not published, since they carry personal data of the client. The transcribed tables keep every reported value with its report number or validation key and its dates.
 
 ## 📁 Repository structure {#repository-structure}
 
 ```         
 masters_dissertation/
+├── masters_dissertation.Rproj
 ├── index.qmd           #final report (home page of the website)
 ├── _quarto.yml         #website configuration
 ├── data/
@@ -52,12 +52,13 @@ masters_dissertation/
 │   └── processed/      #tidy tables, one per topic, and the analysis table
 ├── scripts/
 │   ├── 01_prepare_data.R   #reads the spreadsheet and lab results, fixes layer metadata, validates and writes data/processed
-│   ├── 02_eda.R            #exploration, enrichment indices and figures
+│   ├── 02_eda.R            #exploration, comparison with the reference values and figures
 │   ├── 03_hypothesis.R     #analyses guided by the dissertation's hypothesis (comparison with reference values, change vs uncertainty, Cr sources, classification criteria)
 │   ├── 04_mites.R          #toxicity of Cd to Oppia nitens (dose-response curves, growth by colour, link to soil properties)
 │   ├── functions.R         #validate_soils(), flag_rows() and helpers for Munsell colours and depth means (not numbered: sourced by other files, not run on its own)
 │   ├── references.bib      #report bibliography
 │   └── apa.csl             #APA 7 citation style
+├── images/             #location map of the study area
 ├── figures/            #figures from 02_eda.R (01-03), 03_hypothesis.R (04-07) and 04_mites.R (08-09)
 ├── docs/               #rendered website (GitHub Pages)
 ├── renv/, renv.lock    #package versions
@@ -102,7 +103,7 @@ All tables are joined by `sample_id`, in the format `profile_period_order` (e.g.
 | `om_g_dm3` | numeric | g/dm³ | ≥ 0 | no |
 | `ph_cacl2` | numeric | \- | 3 - 8 | no |
 | `k_`, `ca_`, `mg_`, `h_al_mmolc_dm3` | numeric | mmolc/dm³ | ≥ 0 | no |
-| `al_mmolc_dm3` | numeric | mmolc/dm³ | ≥ 0 | yes (P1 after cropping and P3, no lab report) |
+| `al_mmolc_dm3` | numeric | mmolc/dm³ | ≥ 0 | no |
 | `sb_mmolc_dm3` | numeric | mmolc/dm³ | = K + Ca + Mg | no |
 | `cec_mmolc_dm3` | numeric | mmolc/dm³ | = SB + (H+Al) | no |
 | `v_pct` | numeric | \% | 0 - 100; = 100 × SB / CEC | no |
@@ -127,36 +128,7 @@ All tables are joined by `sample_id`, in the format `profile_period_order` (e.g.
 
 `validate_soils()` (`scripts/functions.R`) checks the chemistry table against this dictionary, with a unique `sample_id`, valid `profile` and `period`, pH between 3 and 8, V between 0 and 100% and SB = K + Ca + Mg. `flag_rows()` applies the same rules row by row and adds a `flag` column (TRUE = the row breaks a rule) and a `reason` column. Both run in `01_prepare_data.R` and at the start of the report.
 
-Measured values are kept as reported. Issues found when checking the spreadsheet against the dissertation and the lab reports:
-
-1.  `p2_pre_3` (Bt). SB is 75.7 in the spreadsheet, but K + Ca + Mg = 77.5, and CEC and V only match 77.5. The fertility report gives 77.5, which is used.
-2.  Cu of P1. In the original reports, Cu was given in mg/dm³ by an internal procedure (PO 205), analysed on another date, with no LOD, LOQ or uncertainty. After this was questioned, the laboratory issued corrected reports (version 1) giving Cu in mg/kg by USEPA 3050B and 6010C, like the other metals, with the same numbers. These corrected reports are used. The numbers are identical to two decimals (7.19 became 7.1900), and the laboratory confirmed by e-mail that the results were correct and only the method reference was wrong in the original reports.
-3.  Corrected report 10821/2025.1 (`p1_post_1`) gives, for Cu, a LOD of 0.0333 (0.3333 in every other result) and an uncertainty of "11" (about 15% of the value elsewhere). Its analysis date (2026-08-12) is the date of the review. The Cu value (9.57) is used, and its uncertainty is set to NA.
-4.  Cu of P2 was always reported in mg/kg by USEPA 3050B. The mg/dm³ label in the spreadsheet was a typing error.
-5.  The LOD (0.3333) and LOQ (0.1) look swapped in the lab reports themselves, since the LOD should be the smaller one (LOQ ≈ 3.3 × LOD). Kept as reported.
-6.  The spreadsheet cut the results to two decimals instead of rounding them (61.0652 became 61.06). `01_prepare_data.R` uses the reports and checks that no difference exceeds 0.01.
-7.  The corrected reports include sample 10813/2025, from the same batch (same proposal and date), which belongs to another study supervised by the same advisor. It was left out and is not stored in this project.
-8.  Layers of P1 after cropping have different names in each source (ap/e/bt in the chemistry sheet, e1/bt1/bt2 in the metals sheet, e-1/bt1/bt2 in the lab reports). The names published in the dissertation (Table 3, ap/bt/e) are used and tables are joined by layer order.
-9.  The P2 morphology in the spreadsheet is a copy of P1 and was replaced by Quadro 17 of the dissertation.
-10. Depth of `p2_pre_2` was 0-21 cm in the spreadsheet and was corrected to 8-21 cm.
-11. The OC column was dropped. It exists for only some samples, its unit (mg/kg, as printed in the fertility report itself) does not match, and it equals OM / 1.724.
-12. P3 depths differ between chemistry (c2 22-43, c3 45-60+) and physics (c2 22-45+).
-13. Particle size and bulk density were measured only before cropping, on the assumption that they do not change with one crop cycle. The dissertation therefore used the before-cropping values in the after-cropping correlations and PCA, and the files used then are not in this repository.
-14. In the particle size worksheet, the means of two layers leave out one replicate each (the third replicate of `p1_pre_4`, with about 2 points less clay, and the first of `p2_pre_2`, with about 5 points less sand than the other two), with no recorded reason (the means came already calculated from the laboratory). They are left out here too, so that the means match Table 6, and are kept in `soil_particle_size_replicates.csv` with `used_in_mean = FALSE`. Including them changes the means by at most 17 g/kg of sand and 7 g/kg of clay, and no result changes (texture classes, Cr/clay ratios and the rank order of clay within P1 stay the same).
-15. Trench 2 in the particle size worksheet and in the bulk density sheet lists the layers in reverse order (1 = Bt, 3 = E1). The match with `sample_id` was checked against Table 5 and Table 6.
-16. The bulk density sheet cut two values to two decimals instead of rounding them (`p1_pre_4` 1.597 written 1.59, `p2_pre_1` 1.625 written 1.62). Bulk density is recalculated from the weights and the ring volume.
-17. The dissertation mentions three cores per layer, but bulk density was measured on one core per layer, as in the laboratory sheet.
-18. The two colour files of the growth test (`growth_colour_calculation.xlsx` and `growth_colour_updated.xlsx`) have different values for the same mites in 10 to 13 of the 18 treatments, from day 0 on. The calculation file matches the dissertation (Tabela 2) and has all five days, so it is used; who made the later version and why is not known.
-19. The dissertation mentions three replicates per treatment in the growth test, but the files have only replicate A (5 mites per soil and dose). The 5 mites are not independent replicates, and a mite not found may be dead or lost in the soil.
-20. In the reproduction test, the controls of the native soils produced few juveniles (about 4 to 6 per replicate, against 42 and 58 in P1 and P2), and two Cd treatments of the native soils have isolated high counts (55 and 54 juveniles). These counts were confirmed and are kept. As in the dissertation, the EC50 of the native soils could not be determined.
-21. The native soil was analysed at UC Davis with methods different from the Brazilian laboratory (pH in water, OM by loss on ignition, CEC estimated from the cations, Olsen P), so its fertility is compared with P1 and P2 only in order of magnitude.
-22. On the same Ap sample of P1 after cropping, the two laboratories agree on Cu (9.6 and 9 mg/kg) and on the absence of Cd, but not on the rest. UC Davis found 67.5 mg/kg of Cr against 38.9 mg/kg in Brazil, and detected Pb (6.5 mg/kg) and As (0.95 mg/kg) where the Brazilian laboratory reported less than 0.1 mg/kg. The digestions differ (aqua regia against HNO3:HCl), but that does not explain the Pb. The absolute contents therefore carry more uncertainty than the reports state; the comparisons within the dissertation, all from the same laboratory and method, are unaffected.
-23. In the water holding capacity sheet, one replicate of the native soil O was rejected ("n") and is NA.
-24. `Brazilian_growth.xlsx` and `Brazilian_growth_results.xlsx`, received with the mite files, are the reproduction test in a wide layout and were not stored, since they repeat `reproduction_test.xlsx`.
-25. The reports of P1 after cropping and of P3 appeared after the first version of this repository. Every value they share with the spreadsheet matches, and they add exchangeable Al and aluminium saturation (m), which the spreadsheet does not have.
-26. In the report of P1 after cropping the layers are named Camada 1, Ap/E - Camada 2 and Bt - Camada 3, while the dissertation (Table 3) names them Ap, Bt and E in that order. The published names are kept and the tables are joined by layer order, but the two disagree for layers 2 and 3.
-27. The report of P1 after cropping also holds a sample of another site (Sítio Okimoto), and the report of P3 after harvest three samples of another site (Araribóia). Neither belongs to this study and neither was transcribed.
-28. P3 after harvest (0-20 and 20-40 cm) is in `chemistry_lab_results.csv` and in `soil_chemistry.csv`, but not in the report, since P3 was only used for the mite test, which took the 0-22 cm layer sampled before planting.
+The transcriptions were checked before use. Each fertility report was confirmed through its own internal consistency, since SB, CEC, V, Ca/CEC, Mg/CEC and m have to add up, and the metal results were compared with the spreadsheet with a tolerance of 0.01 mg/kg. Particle size and bulk density are recalculated in the script from the raw weights of the laboratory worksheets and checked against the published tables. Values below the detection limit stay as NA with `below_limit = TRUE`, with nothing imputed, and the replicates that the laboratory left out of its own means are kept in `soil_particle_size_replicates.csv` with `used_in_mean = FALSE`.
 
 ## 🔁 Reproducibility {#reproducibility}
 
@@ -176,7 +148,7 @@ Developed with R 4.6.2 and Quarto. Package versions are recorded in `renv.lock`;
 
 5.  Run `scripts/03_hypothesis.R`: runs the analyses guided by the dissertation's hypothesis and saves figures 04 to 07 in `figures/`.
 
-6.  Run `scripts/04_mites.R`: fits the dose-response curves of the mite tests (the LC50 and EC50 match the dissertation) and saves figures 08 and 09 in `figures/`.
+6.  Run `scripts/04_mites.R`: fits the dose-response curves of the mite tests and saves figures 08 and 09 in `figures/`.
 
 7.  In the Terminal, run `quarto render`: validates the data again and builds the report in `docs/`, published with GitHub Pages.
 
@@ -195,7 +167,7 @@ I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcrib
 
 ## 📝 How to cite {#how-to-cite}
 
-Moreno, M. S. (2026). *Potentially toxic metals in Anthrosols of the APA do Timburi* \[Software and data\]. GitHub. https://github.com/runaweay/masters_dissertation
+Moreno, M. S. (2026). *Potentially toxic metals in Anthrosols of the Timburi EPA* \[Software and data\]. GitHub. https://github.com/runaweay/masters_dissertation
 
 For the original study, cite the dissertation: Moreno, M. S. (2026). *Caracterização de metais potencialmente tóxicos em Antropossolos na APA do Timburi, Presidente Prudente/SP: implicações para o Antropoceno* \[Master's dissertation, Universidade Estadual Paulista\]. FCT/UNESP.
 
