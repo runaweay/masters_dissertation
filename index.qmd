@@ -1,0 +1,701 @@
+---
+title: "Which potentially toxic metals are present in the Anthrosols of the APA do Timburi, and what do soil morphology and chemistry say about them?"
+subtitle: "Exploratory reanalysis of the data from my master's dissertation, with what I learned in the course Visualización de datos medioambientales con R (AGP3141-1)"
+author: "Mariana dos Santos Moreno"
+date: last-modified
+date-format: long
+lang: en
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
+bibliography: scripts/references.bib
+csl: scripts/apa.csl   #APA 7 style for all references
+---
+
+In the Timburi Environmental Protection Area (EPA, APA do Timburi, Presidente Prudente, São Paulo, Brazil), sweet potato is grown on sandy soils developed from the Adamantina sandstone, which are ploughed and harrowed in every crop cycle. These soil volumes, altered by management, can be classified as Anthrosols (Antropossolos) [@curcio2004], and agricultural inputs are a possible source of potentially toxic metals (PTMs) to the soil [@alloway2013]. My dissertation [@moreno2026] set out to characterize the presence of PTMs in these Anthrosols through the morphological and physico-chemical evaluation of soil volumes under conventional sweet potato cropping, sampled before and after one crop cycle, between 2024 and 2025. This report revisits those data with the exploratory analysis that the original work lacked.
+
+::: callout-note
+## Question
+
+Which PTMs (As, Cd, Pb, Cu and Cr) are present in the Anthrosols under conventional sweet potato cropping, and at what levels compared with guideline and background values? How is their distribution related to the morphological and physico-chemical marks of these soils, and did it change after one crop cycle?
+:::
+
+::: callout-warning
+## Few samples
+
+The data come from 2 profiles, and each sample is one layer of a profile, not a replicate. Before and after cropping the trenches had different layers, and P2 after cropping has only one. The analysis is therefore descriptive, and differences are read against the laboratory's analytical uncertainty.
+:::
+
+::: {.callout-note collapse="true"}
+## Scope of this report
+
+The dissertation had five specific objectives. This report covers the first (possible contamination by As, Cd, Pb, Cu and Cr), the second (toxicity of metals to the mite *Oppia nitens*) and the morphological and physico-chemical characterization of the general objective. The history of land use and the debate on Anthrosols and the Anthropocene are in the dissertation and are not reanalysed here.
+:::
+
+::: column-margin
+**Glossary**
+
+- **PTM:** potentially toxic metal.
+- **QRV:** quality reference value (VRQ, Cetesb).
+- **LOD and LOQ:** limits of detection and quantification.
+- **LC50 and EC50:** Cd concentration that kills half of the mites or halves their reproduction.
+- **Ta and Tb:** high and low clay activity.
+- **CEC:** cation exchange capacity.
+- **OM:** organic matter.
+:::
+
+```{r}
+#| label: prepare-data
+#| echo: false
+library(tidyverse)
+
+#analysis table (created by scripts/01_prepare_data.R): one row = layer
+soil      <- read_csv("data/processed/soil_analysis.csv")
+chemistry <- read_csv("data/processed/soil_chemistry.csv")
+
+soil <- soil |>
+  mutate(period = factor(period, levels = c("pre", "post")),
+         #the "50+" layer of p1 post has no bottom; in the figures it gets 20 cm only so that it shows
+         bottom_fig = coalesce(depth_bottom_cm, depth_top_cm + 20),
+         mid_fig    = (depth_top_cm + bottom_fig) / 2)
+
+#okabe-ito palette (colourblind-friendly), always with shape as a second cue
+col_period    <- c("pre" = "#E69F00", "post" = "#0072B2")   #orange/blue
+shape_period  <- c("pre" = 16, "post" = 17)
+lab_period    <- c("pre" = "Before cropping", "post" = "After cropping")
+col_profile   <- c("p1" = "#D55E00", "p2" = "#009E73")     #vermilion/green
+shape_profile <- c("p1" = 16, "p2" = 15)
+lab_profile   <- c("p1" = "P1 (hilltop)", "p2" = "P2 (upper slope)")
+
+theme_set(theme_minimal(base_size = 12) +
+            theme(plot.title = element_text(face = "bold"),
+                  plot.caption = element_text(colour = "grey40", size = 9),
+                  panel.grid.minor = element_blank(),
+                  strip.text = element_text(face = "bold"),
+                  legend.position = "top"))
+credit <- "By @runaweay"   #authorship on every figure
+
+#reference values (mg/kg)
+qrv_cr        <- 40   #Cr, QRV (Cetesb, 2021)
+qrv_cu        <- 35   #Cu, QRV (Cetesb, 2021)
+background_cr <- 35   #Cr, sandstone soils (Alloway, 2013)
+cu_bauru_min  <- 2    #Cu, soils on Bauru sandstone and sandy modern
+cu_bauru_max  <- 12   # sediments, Sao Paulo (Valadares, 1975)
+
+#numbers quoted in the text
+p1 <- filter(soil, profile == "p1")
+p2 <- filter(soil, profile == "p2")
+n_above_qrv <- sum(p1$cr_mg_kg > qrv_cr)
+p1_pre <- filter(p1, period == "pre")
+p2_pre <- filter(p2, period == "pre")
+ebt    <- filter(p1_pre, layer == "ebt")
+p3c1   <- filter(chemistry, sample_id == "p3_pre_1")
+fmt <- function(x, d = 1) format(round(x, d), nsmall = d)
+```
+
+## 🧪 Methods
+
+**Study area** - the Timburi EPA lies on the sandstone of the Adamantina Formation (IPT, 1981), where Ultisols (Argissolos) [@soiltaxonomy1999; @soilkeys2014] with sandy to medium texture predominate. Trenches were opened in two landscape positions where sweet potato is usually grown, P1 on the hilltop and P2 on the upper slope, about 1.8 km apart (@fig-map).
+
+![Location map of the Timburi EPA in the municipality of Presidente Prudente, São Paulo, Brazil.](images/01_timburi_map.png){#fig-map fig-align="center" width="588"}
+
+**Sampling** - each trench was opened before (P1 on 2024-02-12 and P2 on 2024-04-13) and after the crop cycle (P1 on 2024-09-29 and P2 on 2024-08-17), and one sample was taken from each layer identified in the field. There are `r nrow(soil)` samples, `r sum(soil$profile == "p1" & soil$period == "pre")` from P1 before, `r sum(soil$profile == "p1" & soil$period == "post")` from P1 after, `r sum(soil$profile == "p2" & soil$period == "pre")` from P2 before and `r sum(soil$profile == "p2" & soil$period == "post")` from P2 after cropping.
+
+**Laboratory analyses** - fertility by ion exchange resin, OM by sulfochromic oxidation and pH in CaCl~2~ were taken at the "Laboratório de Fertilidade do Solo", Ilha Solteira, Brazil; bulk density by the core method and particle size by the pipette method, before cropping only (LabSolos, FCT/UNESP, Presidente Prudente, Brazil); and As, Cd, Pb, Cu and Cr by acid digestion [@usepa1996] and ICP-OES (LABB, Blumenau, Brazil).
+
+**Data preparation** - the original spreadsheet and the transcribed laboratory reports were converted into tidy tables by `scripts/01_prepare_data.R`, which keeps the measured values and documents the fixes to layer names and depths. Metals come from the laboratory reports, and so does the fertility chemistry, so the spreadsheet is mostly used as a check. Particle size was recalculated from the laboratory worksheet, with three replicates per layer, bulk density from the laboratory core sheet, and the P2 morphology was taken from the dissertation, given that it was not correct in the spreadsheet. For P1, the original reports gave Cu in mg/dm³ with another method reference, and the laboratory later issued corrected reports giving it in mg/kg by acid digestion, like the other metals, confirming that only the method reference had been wrong. Details are in the [data dictionary](https://github.com/runaweay/masters_dissertation#data-dictionary).
+
+**Quality control** - before the analysis, `validate_soils()` (`scripts/functions.R`) checks that each sample appears only once, that profile and period are valid, that pH and V are in plausible ranges and that the sum of bases matches K + Ca + Mg.
+
+```{r}
+#| label: validate-data
+source("scripts/functions.R")
+data_ok <- validate_soils(chemistry)
+flagged <- flag_rows(chemistry) |> filter(flag)
+```
+
+**Analysis** - the data were organized and summarized with the tidyverse [@wickham2019], and colours follow the Okabe-Ito palette, which is colourblind-friendly [@okabe2008]. Cr and Cu were compared with the Cetesb quality reference values (`r qrv_cr` and `r qrv_cu` mg/kg) [@cetesb2021] and with published contents for soils on sandstone, `r background_cr` mg/kg of Cr [@alloway2013] and `r cu_bauru_min` to `r cu_bauru_max` mg/kg of total Cu in soils of São Paulo derived from the Bauru sandstone and from sandy modern sediments [@valadares1975]. As, Cd and Pb were below the limit in every sample and are reported only as "\< LOD", with no imputed values [@helsel2020].
+
+## 🔢 Results
+
+### The two profiles are very different
+
+Before looking at the metals, it helps to see how each property changes with depth in each profile.
+
+```{r}
+#| label: fig-profiles
+#| fig-alt: "Six panels (one per property), with one row for P1 and one for P2. Each layer is a vertical segment over its depth, orange before and blue after cropping. P2 has much higher CEC and OM and much lower Cr than P1."
+#| fig-cap: "Soil properties along depth. Each segment is one layer, from top to bottom."
+#| fig-width: 11
+#| fig-height: 6
+lab_var <- c(clay_g_kg     = "Clay (g/kg)",
+             om_g_dm3      = "OM (g/dm³)",
+             ph_cacl2      = "pH (CaCl₂)",
+             cec_mmolc_dm3 = "CEC (mmolc/dm³)",
+             cu_mg_kg      = "Cu (mg/kg)",
+             cr_mg_kg      = "Cr (mg/kg)")
+
+soil |>
+  pivot_longer(all_of(names(lab_var)), names_to = "var", values_to = "value") |>
+  mutate(var = factor(var, levels = names(lab_var))) |>
+  ggplot(aes(x = value, colour = period, shape = period)) +
+  geom_segment(aes(xend = value, y = depth_top_cm, yend = bottom_fig),
+               linewidth = 1, alpha = 0.8, na.rm = TRUE) +
+  geom_point(aes(y = mid_fig), size = 2.5, na.rm = TRUE) +
+  scale_y_reverse() +
+  scale_colour_manual(values = col_period, labels = lab_period, name = NULL) +
+  scale_shape_manual(values = shape_period, labels = lab_period, name = NULL) +
+  facet_grid(profile ~ var, scales = "free_x",
+             labeller = labeller(var = lab_var, profile = lab_profile)) +
+  labs(caption = credit,
+       title = "P2 is more fertile and P1 has more Cr",
+       x = NULL, y = "Depth (cm)")
+```
+
+In @fig-profiles, P2 has a CEC between `r fmt(min(p2$cec_mmolc_dm3))` and `r fmt(max(p2$cec_mmolc_dm3))` mmolc/dm^3^, against `r fmt(min(p1$cec_mmolc_dm3))` to `r fmt(max(p1$cec_mmolc_dm3))` in P1, and Cr goes the opposite way. Below the surface layer P1 also has exchangeable Al, with an aluminium saturation of up to `r max(p1_pre$m_pct, na.rm = TRUE)`% before cropping and `r max(filter(p1, period == 'post')$m_pct, na.rm = TRUE)`% after, while P2 has none in either sampling. Since almost every variable separates the two profiles, any correlation computed with P1 and P2 pooled mostly reflects this difference between profiles, and not a relationship between variables. The P1 layer with no bottom after cropping (50+ cm) is drawn 20 cm thick only so that it shows.
+
+### Cr in P1 exceeds the QRV in most layers
+
+```{r}
+#| label: fig-cr
+#| fig-alt: "Two panels, P1 and P2, with the Cr content of each layer by depth and horizontal uncertainty bars. In P1 almost every layer lies to the right of the 40 mg/kg QRV; in P2 every layer is below 15 mg/kg."
+#| fig-cap: "Cr by layer, with the laboratory's analytical uncertainty. Dotted line = background content of sandstone soils; dashed line = Cetesb QRV."
+#| fig-width: 9
+#| fig-height: 5
+ref_cr <- tibble(x = c(background_cr, qrv_cr),
+                 label = c("Sandstone background", "Cetesb QRV"),
+                 hj = c(1.05, -0.05), type = c("dotted", "dashed"))
+
+soil |>
+  #label on the left only for e2 of p2, which sits next to ap after cropping
+  mutate(left = profile == "p2" & layer == "e2",
+         x_lab = if_else(left, cr_mg_kg - cr_uncertainty, cr_mg_kg + cr_uncertainty),
+         hj = if_else(left, 1.3, -0.3)) |>
+  ggplot(aes(x = cr_mg_kg, y = mid_fig, colour = period, shape = period)) +
+  geom_vline(data = ref_cr, aes(xintercept = x, linetype = type),
+             colour = "grey40", show.legend = FALSE) +
+  scale_linetype_identity() +
+  geom_text(data = ref_cr, aes(x = x, y = 0, label = label, hjust = hj),
+            inherit.aes = FALSE, vjust = 0, size = 3, colour = "grey30") +
+  geom_linerange(aes(xmin = cr_mg_kg - cr_uncertainty, xmax = cr_mg_kg + cr_uncertainty),
+                 linewidth = 0.8) +
+  geom_point(size = 2.5) +
+  geom_text(aes(x = x_lab, label = layer, hjust = hj),
+            size = 3, colour = "grey20", show.legend = FALSE) +
+  scale_x_continuous(expand = expansion(mult = c(0.12, 0.12))) +
+  scale_y_reverse() +
+  scale_colour_manual(values = col_period, labels = lab_period, name = NULL) +
+  scale_shape_manual(values = shape_period, labels = lab_period, name = NULL) +
+  facet_wrap(~ profile, labeller = labeller(profile = lab_profile)) +
+  labs(caption = credit,
+       title = "Only P1 exceeds the reference value",
+       x = "Cr (mg/kg) ± analytical uncertainty", y = "Depth (cm)")
+```
+
+In P1, counting both samplings, `r n_above_qrv` of the `r nrow(p1)` layers are above the QRV (@fig-cr), but all are below the agricultural intervention value (75 mg/kg). In P2, Cr ranges from `r fmt(min(p2$cr_mg_kg), 2)` to `r fmt(max(p2$cr_mg_kg), 2)` mg/kg, well below the sandstone background. The analytical uncertainty of Cr is about 15% of the value, so differences between layers whose bars overlap should not be read as change.
+
+### Clay does not explain the Cr in the sandy layers of P1
+
+Cr tends to accumulate in the fine fractions, which have more adsorption surface [@kabatapendias2011]. If that were all, the points in @fig-cr-clay would follow a single trend.
+
+```{r}
+#| label: fig-cr-clay
+#| fig-alt: "Scatter plot of Cr against clay before cropping. Layers e1 and e2 of P1 have about 45 g/kg of clay and about 40 mg/kg of Cr; the Bt layers of P1 have more clay and more Cr; the three P2 layers have a lot of clay and little Cr."
+#| fig-cap: "Cr and clay before cropping, by profile."
+#| fig-width: 6.5
+#| fig-height: 5
+soil |>
+  filter(period == "pre") |>
+  #label on the left only for e1 of p2, which sits next to e2
+  mutate(hj = if_else(profile == "p2" & layer == "e1", 1.5, -0.7)) |>
+  ggplot(aes(x = clay_g_kg, y = cr_mg_kg, colour = profile, shape = profile)) +
+  geom_point(size = 3) +
+  geom_text(aes(label = layer, hjust = hj), size = 3, colour = "grey20",
+            show.legend = FALSE) +
+  scale_colour_manual(values = col_profile, labels = lab_profile, name = NULL) +
+  scale_shape_manual(values = shape_profile, labels = lab_profile, name = NULL) +
+  expand_limits(x = 0, y = 0) +
+  labs(caption = credit,
+       title = "Little clay, a lot of Cr at the top of P1",
+       x = "Clay (g/kg)", y = "Cr (mg/kg)")
+```
+
+Layers e1 and e2 of P1 have only about 45 g/kg of clay, yet they hold about the same Cr as the EBt, which has `r fmt(ebt$clay_g_kg)` g/kg of clay, and more than every layer of P2, where clay goes up to `r fmt(max(p2_pre$clay_g_kg))` g/kg (@fig-cr-clay). In the Bt horizons clay may explain Cr, but in the sandy top layers it does not, which fits an input at the surface of a volume that tillage turns over to 50 cm, where charcoal fragments were found.
+
+### Comparing before and after over the same depth range
+
+Since the layers changed from one sampling to the next, comparing layers with similar names (such as Bt1 before with Bt after) mixes different depths. A thickness-weighted mean over the same depth range avoids this.
+
+```{r}
+#| label: tbl-range
+#| tbl-cap: "Thickness-weighted means of the layers. P1 from 0 to 50 cm and P2 from 0 to 24 cm, because P2 after cropping has only that layer."
+#depth_mean(): cuts the layers at 'lim' and takes the thickness-weighted mean
+#input: table of one profile and the lower limit (cm). output: one row per period.
+depth_mean <- function(data, lim) {
+  data |>
+    mutate(bottom = pmin(coalesce(depth_bottom_cm, Inf), lim),
+           thickness = pmax(bottom - depth_top_cm, 0)) |>
+    filter(thickness > 0) |>
+    group_by(profile, period) |>
+    summarise(across(c(cr_mg_kg, cu_mg_kg, om_g_dm3, cec_mmolc_dm3, p_resin_mg_dm3),
+                     \(x) round(weighted.mean(x, thickness), 1)),
+              .groups = "drop")
+}
+
+means <- bind_rows(depth_mean(filter(soil, profile == "p1"), 50),
+                   depth_mean(filter(soil, profile == "p2"), 24))
+
+means |>
+  mutate(profile = toupper(profile), period = lab_period[as.character(period)]) |>
+  rename(Profile = profile, Period = period, `Cr (mg/kg)` = cr_mg_kg,
+         `Cu (mg/kg)` = cu_mg_kg, `OM (g/dm³)` = om_g_dm3,
+         `CEC (mmolc/dm³)` = cec_mmolc_dm3, `Resin P (mg/dm³)` = p_resin_mg_dm3) |>
+  knitr::kable()
+
+m <- function(p, per, v) means[[v]][means$profile == p & means$period == per]
+```
+
+In P1, Cr from 0 to 50 cm went from `r fmt(m("p1", "pre", "cr_mg_kg"))` to `r fmt(m("p1", "post", "cr_mg_kg"))` mg/kg (@tbl-range). Since the trench after cropping was opened at a close spot in the field, this difference may be spatial variation and not an effect of cropping. In P2, from 0 to 24 cm, OM went from `r fmt(m("p2", "pre", "om_g_dm3"))` to `r fmt(m("p2", "post", "om_g_dm3"))` g/dm^3^ and resin P from `r fmt(m("p2", "pre", "p_resin_mg_dm3"))` to `r fmt(m("p2", "post", "p_resin_mg_dm3"))` mg/dm^3^, which fits fertilization during the cycle.
+
+## ⏪ Back to the dissertation's objectives
+
+The dissertation aimed to characterize the presence of PTMs in these Anthrosols through their morphology and physico-chemistry, starting from the hypothesis that conventional sweet potato cropping, with its fertilizers and pesticides, adds PTMs to the soil. The analyses below go back to the first specific objective, the possible contamination by As, Cd, Pb, Cu and Cr, and to the morphological and physico-chemical marks of the Anthrosols, with what the data allow, layer by layer and without tests.
+
+```{r}
+#| label: prepare-hypothesis
+#| echo: false
+morph <- read_csv("data/processed/soil_morphology.csv")
+phys  <- read_csv("data/processed/soil_physics.csv")
+pre   <- filter(soil, period == "pre") |>
+  mutate(group = case_when(str_starts(layer, "bt") ~ "b",
+                           layer %in% c("e1", "e2") ~ "e",
+                           TRUE ~ "transition"))
+```
+
+### Is there contamination? It depends on the reference value
+
+A content only becomes high or low against a reference, and the reference that fits best is one measured in soils of the same parent material, since lithology controls most of the distribution of metals in soils [@valdes2022]. No soil of the area itself was analysed as a reference here, so the contents are read against published values, the quality reference values of the state of São Paulo [@cetesb2021], the mean of soils developed on sandstone [@alloway2013] and, for Cu, the survey of 28 profiles of São Paulo in which soils derived from the Bauru sandstone and from sandy modern sediments, the same material as the Timburi soils, hold between `r cu_bauru_min` and `r cu_bauru_max` mg/kg of total Cu, the lowest contents of the state [@valadares1975].
+
+```{r}
+#| label: tbl-background
+#| tbl-cap: "Cr and Cu by profile, with both samplings together, against the reference values. For the soils on Bauru sandstone the upper end of the range (12 mg/kg) is used. Layers above = number of layers whose content exceeds the reference."
+refs <- tribble(
+  ~element, ~reference,                        ~ref_value,
+  "cr",     "Cetesb QRV",                       qrv_cr,
+  "cr",     "Sandstone soils (Alloway)",        background_cr,
+  "cu",     "Cetesb QRV",                       qrv_cu,
+  "cu",     "Soils on Bauru sandstone, SP",     cu_bauru_max
+)
+soil |>
+  select(profile, cu_mg_kg, cr_mg_kg) |>
+  pivot_longer(-profile, names_to = "element", values_to = "value") |>
+  mutate(element = str_remove(element, "_mg_kg")) |>
+  left_join(refs, by = "element", relationship = "many-to-many") |>
+  group_by(element, profile, reference, ref_value) |>
+  summarise(range = paste(fmt(min(value)), "to", fmt(max(value))),
+            above = paste(sum(value > ref_value), "of", n()), .groups = "drop") |>
+  transmute(Element = str_to_title(element), Profile = toupper(profile),
+            `Content (mg/kg)` = range, Reference = reference,
+            `Reference (mg/kg)` = ref_value, `Layers above` = above) |>
+  arrange(Element, Profile) |>
+  knitr::kable()
+
+cu_all <- range(soil$cu_mg_kg)
+```
+
+Cu stays inside the range of the soils of the same parent material, from `r fmt(cu_all[1])` to `r fmt(cu_all[2])` mg/kg against `r cu_bauru_min` to `r cu_bauru_max` mg/kg, and far below the Cetesb QRV (@tbl-background). Cr is the element that stands out, with `r n_above_qrv` layers of P1 above the QRV of `r qrv_cr` mg/kg, while P2 stays below every reference. The comparison with the Bauru soils has a limit of its own, since their Cu was extracted by a total digestion with HF and HClO~4~ [@valadares1975] and the Timburi samples by the partial digestion of USEPA 3050B [@usepa1996], which recovers somewhat less of what is held in silicates.
+
+### Do the two laboratories agree on the same sample?
+
+The Ap layer of P1 after cropping was also analysed at UC Davis in 2025, on the same sample, to check whether the two laboratories would find the same thing before more samples were sent.
+
+```{r}
+#| label: tbl-cross-lab
+#| tbl-cap: "The Ap layer of P1 after cropping (0 to 15 cm) in the two laboratories. Brazil = LABB, aqua regia (SM 3030 F/3120 B); UC Davis = HNO3:HCl digestion, As by SOP 396.2. < means below the detection limit of each laboratory."
+ucdavis <- read_csv("data/processed/ucdavis_results.csv")
+cross <- filter(ucdavis, work_request == "26M014")
+us <- setNames(cross$value, cross$variable)
+
+br_ap <- filter(soil, profile == "p1", period == "post", layer_order == 1)
+tibble(
+  Element = c("Cr", "Cu", "Pb", "As", "Cd"),
+  `Brazil (mg/kg)` = c(fmt(br_ap$cr_mg_kg, 1), fmt(br_ap$cu_mg_kg, 1), "< 0.1", "< 0.1", "< 0.1"),
+  `UC Davis (mg/kg)` = c(fmt(us[["cr"]], 1), fmt(us[["cu"]], 1),
+                         fmt(us[["pb"]], 1), fmt(us[["as"]], 2), "< 1")
+) |>
+  knitr::kable()
+```
+
+The two laboratories agree on Cu, with `r fmt(br_ap$cu_mg_kg, 1)` and `r fmt(us[["cu"]], 1)` mg/kg, and both found no Cd (@tbl-cross-lab). They disagree on the other three. UC Davis found `r fmt(us[["cr"]], 1)` mg/kg of Cr, about `r fmt(us[["cr"]] / br_ap$cr_mg_kg, 1)` times the Brazilian value of `r fmt(br_ap$cr_mg_kg, 1)` mg/kg, which is far beyond the reported uncertainty of `r fmt(br_ap$cr_uncertainty, 1)` mg/kg. It also detected Pb (`r fmt(us[["pb"]], 1)` mg/kg) and As (`r fmt(us[["as"]], 2)` mg/kg), while the Brazilian laboratory reported less than 0.1 mg/kg of both in every sample of P1 and P2.
+
+Part of this may come from the digestion, since aqua regia and the HNO~3~:HCl digestion do not recover the same fraction of a metal bound to silicates. Even so, a Pb of `r fmt(us[["pb"]], 1)` mg/kg against a non-detect at 0.1 mg/kg is not a matter of a few per cent of recovery. The absolute contents therefore carry an uncertainty wider than the one each report states, which matters when they are read against reference values from the literature. Within this study the comparison holds, since every sample of P1 and P2 went through the same laboratory and the same method.
+
+### Did cropping change the metals beyond measurement error?
+
+Comparing thickness-weighted means over the same depth range, the laboratory uncertainty of each layer can be carried to the mean and to the difference between samplings.
+
+```{r}
+#| label: tbl-change
+#| tbl-cap: "Thickness-weighted means before and after cropping (P1 0-50 cm, P2 0-24 cm), with the laboratory uncertainty propagated to the mean and to the difference."
+change <- bind_rows(
+  depth_mean_u(filter(soil, profile == "p1"), 50, "cr_mg_kg", "cr_uncertainty"),
+  depth_mean_u(filter(soil, profile == "p2"), 24, "cr_mg_kg", "cr_uncertainty"),
+  depth_mean_u(filter(soil, profile == "p1"), 50, "cu_mg_kg", "cu_uncertainty"),
+  depth_mean_u(filter(soil, profile == "p2"), 24, "cu_mg_kg", "cu_uncertainty")
+) |>
+  pivot_wider(names_from = period, values_from = c(mean, u)) |>
+  mutate(difference = mean_post - mean_pre,
+         u_difference = sqrt(u_pre^2 + u_post^2))
+
+change |>
+  transmute(Profile = toupper(profile),
+            Metal = if_else(variable == "cr_mg_kg", "Cr", "Cu"),
+            `Range (cm)` = range_cm,
+            `Before (mg/kg)` = paste(fmt(mean_pre, 2), "±", fmt(u_pre, 2)),
+            `After (mg/kg)` = if_else(is.na(u_post), paste(fmt(mean_post, 2), "(no uncertainty)"),
+                                      paste(fmt(mean_post, 2), "±", fmt(u_post, 2))),
+            `Difference (mg/kg)` = if_else(is.na(u_difference), paste(fmt(difference, 2), "(no uncertainty)"),
+                                           paste(fmt(difference, 2), "±", fmt(u_difference, 2)))) |>
+  knitr::kable()
+
+ch <- function(p, v, col) change[[col]][change$profile == p & change$variable == v]
+```
+
+Cr increased by `r fmt(ch("p1", "cr_mg_kg", "difference"))` ± `r fmt(ch("p1", "cr_mg_kg", "u_difference"))` mg/kg in P1 and by `r fmt(ch("p2", "cr_mg_kg", "difference"))` ± `r fmt(ch("p2", "cr_mg_kg", "u_difference"))` mg/kg in P2, in both cases more than the propagated uncertainty, while Cu in P2 changed less than its uncertainty (@tbl-change). The Cu difference in P1 cannot be weighed, because no usable uncertainty was reported for its top layer. A change larger than the analytical error is not yet an effect of cropping, since each sampling opened a new trench and, with no replicates, spatial variation within the field cannot be separated from a change over time.
+
+### Where does the Cr come from?
+
+Phosphate fertilizers and pesticides are possible sources of Cr in cropped soils [@alloway2013]. If fertilization were the source here, Cr would rise with available P.
+
+```{r}
+#| label: fig-p-resin
+#| fig-alt: "Two panels with Cr and Cu against resin P on a log scale. P1 layers have little P and a lot of Cr; P2 layers have up to 222 mg/dm3 of P and little Cr. Cu shows no trend with P."
+#| fig-cap: "Cr and Cu against available P (resin), all samples."
+#| fig-width: 9
+#| fig-height: 4.5
+soil |>
+  pivot_longer(c(cu_mg_kg, cr_mg_kg), names_to = "element", values_to = "value") |>
+  mutate(element = if_else(element == "cr_mg_kg", "Cr (mg/kg)", "Cu (mg/kg)")) |>
+  ggplot(aes(x = p_resin_mg_dm3, y = value, colour = profile, shape = period)) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  scale_colour_manual(values = col_profile, labels = lab_profile, name = NULL) +
+  scale_shape_manual(values = shape_period, labels = lab_period, name = NULL) +
+  facet_wrap(~ element, scales = "free_y") +
+  expand_limits(y = 0) +
+  labs(caption = credit,
+       title = "More phosphorus does not mean more Cr",
+       x = "Resin P (mg/dm3, log scale)", y = NULL)
+```
+
+The opposite happens (@fig-p-resin). P2, with the most available P (up to `r max(p2$p_resin_mg_dm3)` mg/dm^3^), has the least Cr, and P1 has the most Cr with `r max(p1$p_resin_mg_dm3)` mg/dm^3^ of P or less. Cu shows no trend with P either. So recent phosphate fertilization does not explain the Cr of P1.
+
+Cr is also retained by iron oxides, which give the soil its red colour, and the morphological description records that colour layer by layer (@fig-sketches). In P1 the two reddest layers, Bt1 and Bt2 in 2.5YR, hold the most Cr, as expected if Cr were bound to iron oxides formed by pedogenesis. But e1 and e2, brown in 7.5YR and 5YR, still hold about 40 mg/kg. Neither clay (@fig-cr-clay) nor colour explains the Cr at the top of P1, and both lines point to Cr added to the surface of a volume that tillage turns over to 50 cm, where charcoal fragments were found. The comparison between laboratories (@tbl-cross-lab) puts the absolute level of this Cr in doubt, but not its distribution within the profile, which comes from one laboratory and one method.
+
+The profile sketches below draw both profiles with the moist Munsell colour of each layer.
+
+```{r}
+#| label: fig-sketches
+#| fig-alt: "Two soil profile drawings. P1 has brown e1, e2 and ebt layers down to 50 cm over a thick red Bt to 150 cm, with Cr from 37 to 61 mg/kg. P2 has three brown layers down to 52 cm, with Cr from 7 to 13 mg/kg."
+#| fig-cap: "Profile sketches before cropping, coloured with the moist Munsell colour of each layer (5YR 3/3 approximated between chromas 2 and 4)."
+#| fig-width: 6
+#| fig-height: 7
+morph |>
+  bind_cols(parse_munsell(morph$munsell_moist)) |>
+  mutate(colour = munsell_hex(notation),
+         bottom = coalesce(depth_bottom_cm, depth_top_cm + 20),
+         x = if_else(profile == "p1", 1, 2.2)) |>
+  left_join(select(soil, sample_id, cr_mg_kg), by = "sample_id") |>
+  mutate(label = paste0(layer, "  ", notation, "\nCr ", round(cr_mg_kg, 1), " mg/kg")) |>
+  ggplot() +
+  geom_rect(aes(xmin = x - 0.4, xmax = x + 0.4, ymin = depth_top_cm,
+                ymax = bottom, fill = colour), colour = "white", linewidth = 0.8) +
+  geom_text(aes(x = x, y = (depth_top_cm + bottom) / 2, label = label),
+            colour = "white", size = 3, lineheight = 0.9) +
+  scale_fill_identity() +
+  scale_y_reverse(breaks = seq(0, 150, 25)) +
+  scale_x_continuous(breaks = c(1, 2.2), labels = lab_profile) +
+  labs(caption = credit, title = "Two very different profiles",
+       x = NULL, y = "Depth (cm)") +
+  theme(panel.grid.major.x = element_blank())
+```
+
+The criteria used to classify the profiles can be calculated from the data.
+
+```{r}
+#| label: tbl-criteria
+#| tbl-cap: "Classification criteria before cropping. Textural ratio = mean clay of the Bt layers/mean clay of the E layers; clay activity = CEC (cmolc/kg) × 1000/clay (g/kg), Ta ≥ 27; V ≥ 50% in the B = eutrophic."
+criteria <- pre |>
+  group_by(profile) |>
+  summarise(clay_e = mean(clay_g_kg[group == "e"]),
+            clay_b = mean(clay_g_kg[group == "b"]),
+            ratio = clay_b / clay_e,
+            needed = if_else(clay_e < 150, 1.8, 1.7),
+            activity = mean(cec_mmolc_dm3[group == "b"] / 10 * 1000 / clay_g_kg[group == "b"]),
+            v_b = mean(v_pct[group == "b"]),
+            m_max = max(m_pct), .groups = "drop")
+
+criteria |>
+  transmute(Profile = toupper(profile),
+            `Clay E (g/kg)` = round(clay_e), `Clay Bt (g/kg)` = round(clay_b),
+            `Textural ratio` = round(ratio, 2), `Ratio for a textural B` = paste(">", needed),
+            `Clay activity (cmolc/kg)` = round(activity, 1),
+            `Activity` = if_else(activity >= 27, "Ta", "Tb"),
+            `V in Bt (%)` = round(v_b), `Max m (%)` = m_max) |>
+  knitr::kable()
+
+crit <- function(p, v) criteria[[v]][criteria$profile == p]
+```
+
+Both profiles have eutrophic Bt horizons, with low activity clay (Tb) in P1 and high activity clay (Ta) in P2 (@tbl-criteria). The textural ratio of P2 (`r fmt(crit("p2", "ratio"), 2)`) is below the `r crit("p2", "needed")` that the Brazilian system requires of a B textural under a sandy surface horizon [@sibcs2018], unlike P1 (`r fmt(crit("p1", "ratio"), 2)`), which fits the mixing of layers by tillage described in the field. P1 also has an aluminium saturation of up to `r crit("p1", "m_max")`% below the surface.
+
+```{r}
+#| label: fig-dotplot
+#| fig-alt: "Eight panels comparing P1 and P2 before cropping, with every layer as a point and a grey line at the median. P2 has more OM, higher pH, CEC and V, no aluminium saturation and much less Cr; Cu is similar."
+#| fig-cap: "P1 and P2 before cropping. Points = layers; grey line = median."
+#| fig-width: 11
+#| fig-height: 6
+lab_var2 <- c(clay_g_kg = "Clay (g/kg)", om_g_dm3 = "OM (g/dm³)",
+              ph_cacl2 = "pH (CaCl₂)", cec_mmolc_dm3 = "CEC (mmolc/dm³)",
+              v_pct = "V (%)", m_pct = "Al saturation, m (%)",
+              cu_mg_kg = "Cu (mg/kg)", cr_mg_kg = "Cr (mg/kg)")
+
+pre |>
+  pivot_longer(all_of(names(lab_var2)), names_to = "var", values_to = "value") |>
+  mutate(var = factor(var, levels = names(lab_var2))) |>
+  ggplot(aes(x = profile, y = value, colour = profile, shape = profile)) +
+  stat_summary(fun = median, geom = "crossbar", width = 0.5, linewidth = 0.4,
+               colour = "grey40") +
+  geom_point(size = 2.5, position = position_jitter(width = 0.08, height = 0, seed = 1)) +
+  scale_colour_manual(values = col_profile, labels = lab_profile, name = NULL) +
+  scale_shape_manual(values = shape_profile, labels = lab_profile, name = NULL) +
+  scale_x_discrete(labels = c(p1 = "P1", p2 = "P2")) +
+  facet_wrap(~ var, scales = "free_y", nrow = 2, labeller = labeller(var = lab_var2)) +
+  expand_limits(y = 0) +
+  labs(caption = credit, title = "P2 is managed for fertility, P1 is acid and richer in Cr",
+       x = NULL, y = NULL)
+```
+
+Side by side (@fig-dotplot), P2 has more OM and higher pH, CEC and V, with no exchangeable Al, while P1 is acid, poorer and richer in Cr. Cu, which copper fungicides would add, is similar in both profiles.
+
+```{r}
+#| label: fig-depth
+#| fig-alt: "Bulk density and OM along depth for P1 and P2 before cropping. Bulk density peaks at 28-41 cm in P1 and at the surface in P2, instead of rising with depth; OM is highest in the e2 layer of P2."
+#| fig-cap: "Bulk density and OM along depth before cropping. Segments = layers; dotted line joins the layer midpoints."
+#| fig-width: 9
+#| fig-height: 5
+phys |>
+  filter(profile %in% c("p1", "p2")) |>
+  left_join(select(pre, sample_id, om_g_dm3), by = "sample_id") |>
+  mutate(bottom = coalesce(depth_bottom_cm, depth_top_cm + 20),
+         mid = (depth_top_cm + bottom) / 2) |>
+  pivot_longer(c(bulk_density_kg_dm3, om_g_dm3), names_to = "var", values_to = "value") |>
+  mutate(var = if_else(var == "om_g_dm3", "OM (g/dm³)", "Bulk density (kg/dm³)")) |>
+  ggplot(aes(x = value, colour = profile, shape = profile)) +
+  geom_segment(aes(xend = value, y = depth_top_cm, yend = bottom), linewidth = 1) +
+  geom_path(aes(y = mid), linewidth = 0.4, linetype = "dotted") +
+  geom_point(aes(y = mid), size = 2.5) +
+  scale_y_reverse() +
+  scale_colour_manual(values = col_profile, labels = lab_profile, name = NULL) +
+  scale_shape_manual(values = shape_profile, labels = lab_profile, name = NULL) +
+  facet_wrap(~ var, scales = "free_x") +
+  labs(caption = credit, title = "Compaction near the surface and buried organic matter",
+       x = NULL, y = "Depth (cm)")
+```
+
+In undisturbed Ultisols, bulk density usually rises with depth and OM falls. Here bulk density peaks in the e2 layer of P1 (28-41 cm) and at the very surface of P2, and P2 has more OM at 8-21 cm than at the top (@fig-depth). Both patterns are marks of tillage, with compaction by machinery and organic matter buried by turning the soil over.
+
+### How toxic is Cd to *Oppia nitens* in each soil?
+
+The second specific objective was to assess the toxicity of metals to the oribatid mite *Oppia nitens*, with Cd added to the soils. These tests were run in 2025 at the laboratory of Prof. [Olukayode Jegede](https://scholar.google.com/citations?user=yYLTJvsAAAAJ), University of California, Davis, during a [BEPE-FAPESP research internship abroad](https://bv.fapesp.br/pt/bolsas/223014/solos-do-antropoceno-a-contribuicao-da-toxicologia-ambiental-para-a-proposta-de-uma-nova-subordem-do/) that formed part of the master's work. The soil volumes were shipped from Presidente Prudente under a PPQ import permit and autoclaved on arrival, and the mites came from the cultures kept in that laboratory [@jegede2023].
+
+The tests need control soils, that is, soils with no record of human activity over a long period. For that, volumes were taken from a patch of residual forest inside the Timburi EPA, which was not part of the fieldwork carried out in Brazil and entered the study only as reference material. Its O and A horizons were merged into one sample (native soil O/A) and the A/E horizon kept apart, both from the same profile. A third trench on the lower slope (P3) was added so that soils from different positions in the relief could be compared.
+
+In the reproduction test (28 days, 15 adults per replicate, 0 to 1200 mg/kg of Cd), dose-response curves were fitted with log-logistic models of 3 or 4 parameters chosen by AIC [@ritz2015].
+
+```{r}
+#| label: fit-mites
+#| echo: false
+repro  <- read_csv("data/processed/mites_reproduction.csv")
+growth <- read_csv("data/processed/mites_growth_colour.csv")
+whc    <- read_csv("data/processed/soil_whc.csv")
+
+#drc is called with drc:: so that it does not attach MASS (whose select()
+# would mask dplyr's)
+fit_dr <- function(data) {
+  fits <- list(LL.3 = try(drc::drm(response ~ cd_mg_kg, data = data, fct = drc::LL.3()), silent = TRUE),
+               LL.4 = try(drc::drm(response ~ cd_mg_kg, data = data, fct = drc::LL.4()), silent = TRUE))
+  fits <- fits[!vapply(fits, inherits, logical(1), "try-error")]
+  best <- names(which.min(vapply(fits, AIC, numeric(1))))
+  ed <- drc::ED(fits[[best]], 50, interval = "delta", display = FALSE)
+  list(model = fits[[best]],
+       table = tibble(model = best, ed50 = ed[1], lower = ed[3], upper = ed[4],
+                      determined = ed[1] <= max(data$cd_mg_kg) & ed[3] > 0))
+}
+
+dr_fits <- repro |>
+  pivot_longer(c(adults, juveniles), names_to = "endpoint", values_to = "response") |>
+  group_by(soil, endpoint) |>
+  group_map(\(d, k) { f <- fit_dr(d); list(key = k, model = f$model, table = bind_cols(k, f$table)) })
+dr_table <- map(dr_fits, "table") |> list_rbind()
+ed <- function(s, e) round(dr_table$ed50[dr_table$soil == s & dr_table$endpoint == e])
+
+col_soil   <- c(natural_oa = "#0072B2", natural_ae = "#56B4E9", p1_post = "#D55E00", p2_post = "#009E73")
+shape_soil <- c(natural_oa = 16, natural_ae = 1, p1_post = 17, p2_post = 15)
+lab_soil   <- c(natural_oa = "Native soil O/A", natural_ae = "Native soil A/E",
+                p1_post = "P1 after cropping", p2_post = "P2 after cropping")
+juv_control <- repro |> filter(cd_mg_kg == 0) |> group_by(soil) |> summarise(m = mean(juveniles))
+jc <- function(s) round(juv_control$m[juv_control$soil == s])
+```
+
+```{r}
+#| label: tbl-dose-response
+#| tbl-cap: "Cd concentrations (mg/kg) that kill half of the mites (LC50) or halve their reproduction (EC50) after 28 days, with 95% confidence intervals. nd = not determined, as the curve could not be fitted."
+dr_table |>
+  mutate(Soil = lab_soil[soil],
+         Endpoint = if_else(endpoint == "adults", "LC50 (survival)", "EC50 (reproduction)"),
+         Value = if_else(determined, paste0(round(ed50), " (", round(lower), " to ", round(upper), ")"), "nd")) |>
+  select(Soil, Endpoint, Value, Model = model) |>
+  arrange(Endpoint, Soil) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: fig-dose-response
+#| fig-alt: "Two panels of dose-response curves on a log scale of Cd. For surviving adults, P1 after cropping drops from about 100 mg/kg, native soil A/E drops sharply near 200 mg/kg, and native soil O/A and P2 only drop above 400 mg/kg. For juveniles, P1 drops from the lowest dose and P2 only above 200 mg/kg; native soils produced few juveniles even without Cd."
+#| fig-cap: "Surviving adults and juveniles of Oppia nitens after 28 days, by Cd added. Points = replicates; lines = fitted log-logistic curves (shown only where an LC50 or EC50 could be determined). Controls are drawn at the position labelled 0."
+#| fig-width: 10
+#| fig-height: 5
+dose_grid <- tibble(cd_mg_kg = exp(seq(log(30), log(1200), length.out = 100)))
+dr_curves <- map(dr_fits, \(f) {
+  if (!f$table$determined) return(NULL)
+  bind_cols(f$key, dose_grid,
+            fitted = as.numeric(predict(f$model, newdata = as.data.frame(dose_grid))))
+}) |> list_rbind()
+
+lab_endpoint <- c(adults = "Surviving adults (of 15)", juveniles = "Juveniles produced")
+repro |>
+  pivot_longer(c(adults, juveniles), names_to = "endpoint", values_to = "count") |>
+  mutate(dose_plot = if_else(cd_mg_kg == 0, 30, cd_mg_kg)) |>
+  ggplot(aes(x = dose_plot, y = count, colour = soil, shape = soil)) +
+  geom_line(data = dr_curves, aes(x = cd_mg_kg, y = fitted), linewidth = 0.9) +
+  geom_point(size = 2.2, alpha = 0.8, position = position_jitter(width = 0.03, height = 0, seed = 1)) +
+  scale_x_log10(breaks = c(30, 100, 200, 400, 800, 1200),
+                labels = c("0", "100", "200", "400", "800", "1200")) +
+  scale_colour_manual(values = col_soil, labels = lab_soil, name = NULL) +
+  scale_shape_manual(values = shape_soil, labels = lab_soil, name = NULL) +
+  facet_wrap(~ endpoint, scales = "free_y", labeller = labeller(endpoint = lab_endpoint)) +
+  expand_limits(y = 0) +
+  labs(caption = credit, title = "Cd is about six times more toxic to the mites in P1 than in P2",
+       x = "Cd added (mg/kg, log scale)", y = NULL)
+```
+
+Cd killed half of the mites at `r ed("p1_post", "adults")` mg/kg in P1 after cropping and at `r ed("p2_post", "adults")` mg/kg in P2, and halved reproduction at `r ed("p1_post", "juveniles")` and `r ed("p2_post", "juveniles")` mg/kg (@fig-dose-response). In the native soils, the A/E layer (LC50 `r ed("natural_ae", "adults")` mg/kg) was more toxic than the O/A layer (`r ed("natural_oa", "adults")` mg/kg). Reproduction could not be modelled in the native soils, because even without Cd the mites produced few juveniles (on average `r jc("natural_oa")` and `r jc("natural_ae")` per replicate, against `r jc("p1_post")` in P1 and `r jc("p2_post")` in P2). The isolated high counts in two Cd treatments of the native soils (55 and 54 juveniles) were confirmed and kept.
+
+```{r}
+#| label: tbl-sensitivity
+#| tbl-cap: "Mite sensitivity and soil properties. Cropped soils measured in Brazil (pH in CaCl₂, OM by oxidation, CEC at pH 7, Ap layer after cropping); native soils at UC Davis (pH in water, OM by loss on ignition, CEC estimated from the cations, O/A = mean of the O and A horizons). Values are not comparable between the two groups."
+cropped <- soil |>
+  filter(period == "post", layer_order == 1) |>
+  transmute(soil = paste0(profile, "_post"), Lab = "Brazil", pH = ph_cacl2,
+            `OM (%)` = om_g_dm3 / 10, `CEC (cmolc/kg)` = cec_mmolc_dm3 / 10)
+natural_props <- ucdavis |>
+  filter(sample == "natural", variable %in% c("ph", "om_loi", "cec_estimated"),
+         horizon %in% c("o", "a", "ae")) |>
+  mutate(soil = if_else(horizon == "ae", "natural_ae", "natural_oa")) |>
+  group_by(soil, variable) |>
+  summarise(value = mean(value), .groups = "drop") |>
+  pivot_wider(names_from = variable, values_from = value) |>
+  transmute(soil, Lab = "UC Davis", pH = ph, `OM (%)` = om_loi, `CEC (cmolc/kg)` = cec_estimated)
+
+bind_rows(cropped, natural_props) |>
+  left_join(whc |> group_by(soil) |> summarise(`WHC (%)` = mean(whc_pct, na.rm = TRUE)), by = "soil") |>
+  left_join(dr_table |> filter(endpoint == "adults") |> transmute(soil, `LC50 (mg/kg)` = round(ed50)), by = "soil") |>
+  mutate(Soil = lab_soil[soil], across(where(is.double), \(x) round(x, 1))) |>
+  select(Soil, Lab, pH, `OM (%)`, `CEC (cmolc/kg)`, `WHC (%)`, `LC50 (mg/kg)`) |>
+  knitr::kable()
+```
+
+In both groups, the soil where Cd was less toxic is the one with more organic matter and more exchange sites (@tbl-sensitivity). P2 has a higher pH, about three times the OM and six times the CEC of P1, and the O/A layer of the native soil has about three times the OM and twice the CEC of its A/E layer. This fits the known behaviour of Cd, which is less mobile and less available to soil organisms in less acid soils rich in organic matter and exchange sites [@kabatapendias2011]. With four soils, measured by two laboratories, this is a consistent pattern and not a tested relationship.
+
+The growth test followed the darkening of the mites' cuticle over 14 days, with 200 and 400 mg/kg of Cd [@jegede2023].
+
+```{r}
+#| label: fig-growth
+#| fig-alt: "Six panels of colour index over 14 days, one per soil, with lines for 0, 200 and 400 mg/kg of Cd. In most soils the index falls from 100 to about 40-55 at every dose; in P1 after cropping the Cd lines stop at day 6 because no mites were found afterwards; in P3 the Cd lines stay higher than the control."
+#| fig-cap: "Colour index of the mites (day 0 = 100) over 14 days. Lower values = darker, more sclerotised mites. Lines = mean of the mites found; faint points = individual mites. One replicate of 5 mites per soil and dose."
+#| fig-width: 11
+#| fig-height: 6.5
+lab_growth <- c(natural_oa = "Native soil O/A", p1_pre = "P1 before", p1_post = "P1 after",
+                p2_pre = "P2 before", p2_post = "P2 after", p3_pre = "P3 before")
+col_dose   <- c("0" = "#4D4D4D", "200" = "#E69F00", "400" = "#D55E00")
+shape_dose <- c("0" = 16, "200" = 17, "400" = 15)
+
+colour_index <- growth |>
+  filter(found) |>
+  group_by(soil, cd_mg_kg, day) |>
+  summarise(across(c(red, green, blue, light), mean), black_inv = mean(100 - key_black),
+            n_mites = n(), .groups = "drop") |>
+  group_by(soil, cd_mg_kg) |>
+  mutate(across(c(red, green, blue, light, black_inv), \(x) x / x[day == 0] * 100),
+         colour_index = (red + green + blue + light + black_inv) / 5) |>
+  ungroup()
+mite_index <- growth |>
+  filter(found) |>
+  group_by(soil, cd_mg_kg) |>
+  mutate(across(c(red, green, blue, light), \(x) x / mean(x[day == 0]) * 100),
+         black_inv = (100 - key_black) / mean(100 - key_black[day == 0]) * 100) |>
+  ungroup() |>
+  mutate(colour_index = (red + green + blue + light + black_inv) / 5)
+
+ggplot(mutate(colour_index, dose = factor(cd_mg_kg), soil = factor(soil, levels = names(lab_growth))),
+       aes(x = day, y = colour_index, colour = dose, shape = dose)) +
+  geom_point(data = mutate(mite_index, dose = factor(cd_mg_kg), soil = factor(soil, levels = names(lab_growth))),
+             alpha = 0.3, size = 1.4, position = position_jitter(width = 0.3, height = 0, seed = 1)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 2.2) +
+  scale_colour_manual(values = col_dose, name = "Cd added (mg/kg)") +
+  scale_shape_manual(values = shape_dose, name = "Cd added (mg/kg)") +
+  scale_x_continuous(breaks = c(0, 3, 6, 9, 14)) +
+  facet_wrap(~ soil, nrow = 2, labeller = labeller(soil = lab_growth)) +
+  labs(caption = credit, title = "Cd stopped the growth test early only in P1",
+       x = "Day", y = "Colour index (day 0 = 100)")
+
+found <- growth |> group_by(soil, cd_mg_kg, day) |> summarise(n = sum(found), .groups = "drop")
+nf <- function(s, d, t) found$n[found$soil == s & found$cd_mg_kg == d & found$day == t]
+```
+
+The clearest effect was again in P1 (@fig-growth). After cropping, no mites were found from day 9 on at 200 and 400 mg/kg, and before cropping none were found from day 9 on at 400 mg/kg, while in the native soil and in P2 some mites were still found on day 14 at every dose, and their colour followed that of the control. In P3, the mites exposed to Cd darkened less than the control, but only `r nf("p3_pre", 200, 14)` and `r nf("p3_pre", 400, 14)` of 5 were found on day 14. These results come from one replicate of 5 mites per treatment, which are not independent replicates, and a mite not found may be dead or only lost in the soil. Two files of colour values exist for these mites, and the one used here is the complete one, which covers all five days; the other is kept in the repository.
+
+P3, on the lower slope, points the same way as the reproduction test. Its soil was the 0 to 22 cm layer, which has pH `r fmt(p3c1$ph_cacl2)`, `r fmt(p3c1$om_g_dm3 / 10, 1)`% of organic matter and a CEC of `r fmt(p3c1$cec_mmolc_dm3 / 10, 2)` cmol~c~/kg, that is, closer to P1 than to P2, and it was one of the two soils where mites went missing or stopped darkening under Cd.
+
+## Conclusions
+
+- Cu stays inside the range of soils of the same parent material in São Paulo, and no layer reaches the Cetesb QRV for Cu. Cr is the element that stands out, with six layers of P1 above the QRV, all of them below the agricultural intervention value, while P2 stays below every reference.
+- On the same Ap sample of P1, the two laboratories agree on Cu but not on Cr, Pb and As, so the absolute contents carry a wider uncertainty than each report states, even though the comparisons within this study are unaffected.
+- Cr increased in both profiles beyond the analytical uncertainty, but with one new trench per sampling and no replicates this cannot be separated from spatial variation.
+- Phosphate fertilization, clay and iron oxides do not explain the Cr at the top of P1, which fits an input at the surface of the volume turned over by tillage.
+- Both profiles carry marks of tillage, with compaction near the surface, buried organic matter and, in P2, a textural gradient weaker than a B textural requires.
+- Cd was about six times more toxic to *Oppia nitens* in P1 than in P2, and more toxic in the A/E than in the O/A layer of the native soil. In both cases, toxicity was higher in the soil with less organic matter and fewer exchange sites.
+
+### Next steps
+
+- Analyse the native forest soil of the APA for metals, with the same laboratory and method as P1 and P2, to give the local background value the contamination diagnosis needs.
+- Consider repeating a few samples in both laboratories to tell a digestion effect from an analytical problem.
+- In a new design, collect replicates at the same depth before and after cropping.
+
+The code, the data and the data dictionary are in the repository [github.com/runaweay/masters_dissertation](https://github.com/runaweay/masters_dissertation).
+
+## Acknowledgements
+
+To Prof. [João Osvaldo](https://scholar.google.com/citations?user=HHLwjYwAAAAJ), for supervising the master's research.
+
+To Prof. [Olukayode Jegede](https://scholar.google.com/citations?user=yYLTJvsAAAAJ), for hosting me at the University of California, Davis, and for everything he taught me there, above all the methods that were new to me.
+
+To Prof. [Sara Acevedo](https://scholar.google.com/citations?user=WJqqnIQAAAAJ), for the final guidance on statistics and on the use of R, and for pointing me to her package [ggsoiltexture](https://github.com/Saryace/ggsoiltexture), used in the dissertation.
+
+## References
+
+::: {#refs}
+:::

@@ -1,0 +1,25 @@
+#Project website configuration (Quarto)
+#When the project is rendered, all the HTML goes to docs/, which GitHub Pages
+#publishes at https://runaweay.github.io/masters_dissertation/
+project:
+  type: website
+  output-dir: docs
+  render:                       #only this file is rendered
+    - index.qmd
+
+website:
+  title: "Metals in Anthrosols of the APA do Timburi"     #browser tab title
+  search: false                                        #no navigation bar or search
+
+crossref:
+  title-delim: "."              #"Figure 1." instead of "Figure 1:"
+
+format:
+  html:
+    lang: en
+    toc: true
+    lightbox: true
+
+execute:
+  warning: false
+  message: false
