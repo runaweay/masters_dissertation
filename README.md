@@ -163,7 +163,7 @@ Measured values are kept as reported. Issues found when checking the spreadsheet
 
 Developed with R 4.6.2 and Quarto. Package versions are recorded in `renv.lock`; the main ones are tidyverse, readxl, munsell, drc and knitr.
 
-1. Clone the repository and open `timburi_soils.Rproj` in RStudio:
+1. Clone the repository and open `masters_dissertation.Rproj` in RStudio:
    ```bash
    git clone https://github.com/runaweay/masters_dissertation.git
    ```
