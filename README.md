@@ -1,13 +1,12 @@
-# Potentially toxic metals in Anthrosols of the APA do Timburi
+# Potentially toxic metals in Anthrosols of the Timburi EPA
 
 **Author:** Mariana dos Santos Moreno (@runaweay); **Licenses:** MIT and CC BY 4.0
 
-Exploratory reanalysis of the data from my master's dissertation, "Caracterização de metais potencialmente tóxicos em Antropossolos na APA do Timburi, Presidente Prudente/SP: implicações para o Antropoceno" (UNESP, 2026, FAPESP funding), done with what I learned in the course *Visualización de datos medioambientales con R* (AGP3141-1, PUC Chile). Following the general objective of the dissertation, it characterises the presence of potentially toxic metals (PTMs) in Anthrosols under conventional sweet potato cropping, through the morphology and physico-chemistry of the soils, sampled before and after one crop cycle. It also reanalyses the toxicity tests of Cd with the oribatid mite *Oppia nitens*. The history of land use and the debate on Anthrosols in the Anthropocene are in the dissertation and are not reanalysed here.
+This is an exploratory analysis of the data from my master's dissertation, "Caracterização de metais potencialmente tóxicos em Antropossolos na APA do Timburi, Presidente Prudente/SP: implicações para o Antropoceno" (UNESP, 2026, FAPESP funding), done with what I learned in the course *Visualización de datos medioambientales con R* (AGP3141-1, PUC Chile). Following the general objective of the dissertation, it characterizes the presence of potentially toxic metals (PTMs) in Anthrosols under conventional sweet potato (*Ipomoea batatas*) cropping, through the morphology and physico-chemistry of the soils, sampled before and after one crop cycle. It also analyses toxicity tests of Cd with the oribatid mite *Oppia nitens*. The history of land use and the debate on Anthrosols in the Anthropocene are in the dissertation and are not analysed here.
 
-⚠️ **The sample size is very small.** There are 2 soil profiles, each sample is one layer of a profile (not a replicate), and the layers sampled before and after cropping are different. The analysis is therefore descriptive, with no hypothesis tests. ⚠️
+⚠️ **The sample size is small.** There are 2 soil profiles, each sample is one layer of a profile (not a replicate), and the layers sampled before and after cropping are different. The analysis is, therefore, descriptive ⚠️
 
-> To see the results, go to the report (<https://runaweay.github.io/masters_dissertation/>).
-> The report contains the context, the methods, the figures, the conclusions and the references.
+> To see the results, go to the report (<https://runaweay.github.io/masters_dissertation/>). The report contains the context, the methods, the figures, the conclusions and the references.
 
 ## 📂 Contents
 
@@ -22,18 +21,18 @@ Exploratory reanalysis of the data from my master's dissertation, "Caracterizaç
 - [How to cite](#how-to-cite)
 - [License](#license)
 
-## ❓ Exploratory questions
+## ❓ Exploratory questions {#exploratory-questions}
 
-1. Which PTMs (As, Cd, Pb, Cu and Cr) are present in the soils, and do they exceed the São Paulo state guideline values (Cetesb) or the geochemical background of sandstone soils?
-2. How do the contents compare with the published reference values, and do the two laboratories agree on the same sample?
-3. Do clay, iron oxides or phosphate fertilisation explain the distribution of Cr along the profiles?
-4. Did metal contents change after one crop cycle beyond the analytical uncertainty?
-5. Which morphological and physico-chemical marks of tillage (compaction, buried organic matter, weak textural gradient) do the Anthrosols carry?
-6. How toxic is Cd to *Oppia nitens* in each soil, and is the toxicity related to soil properties?
+1.  Which PTMs (As, Cd, Pb, Cu and Cr) are present in the soils, and do they exceed the São Paulo state guideline values (Cetesb) or the geochemical background of sandstone soils?
+2.  How do the contents compare with the published reference values, and do the two laboratories agree on the same sample?
+3.  Do clay, iron oxides or phosphate fertilization explain the distribution of Cr along the profiles?
+4.  Did metal contents change after one crop cycle beyond the analytical uncertainty?
+5.  Which morphological and physico-chemical marks of tillage (compaction, buried organic matter, weak textural gradient) do the Anthrosols carry?
+6.  How toxic is Cd to *Oppia nitens* in each soil, and is the toxicity related to soil properties?
 
-## 🧪 Where the data come from
+## 🧪 Where the data come from {#where-the-data-come-from}
 
-Fieldwork and laboratory analyses were carried out for the dissertation, in the APA do Timburi (Presidente Prudente, São Paulo, Brazil), on soils developed from the Adamantina sandstone. The toxicity tests, the fertility of the native forest soil and a check of the metals of one sample were done at UC Davis in 2025, during an exchange in the laboratory of Prof. Olukayode Jegede.
+Fieldwork and laboratory analyses were carried out for the dissertation, in the Timburi EPA (Presidente Prudente, São Paulo, Brazil), on soils developed from the Adamantina sandstone. The toxicity tests, the fertility of the native forest soil and a check of the metals of one sample were done at UC Davis in 2025, during an exchange in the laboratory of Prof. Olukayode Jegede.
 
 - **Sampling design**: two trenches in areas where sweet potato is grown, P1 on the hilltop and P2 on the upper slope, about 1.8 km apart. Each trench was opened before (P1 on 2024-02-12, P2 on 2024-04-13) and after the crop cycle (P1 on 2024-09-29, P2 on 2024-08-17), with one sample per layer identified in the field. A third profile (P3, lower slope) was only sampled before cropping, for the ecotoxicological tests, and is kept in the chemistry and physics tables only.
 - **Laboratory methods**: fertility by ion exchange resin, organic matter by sulfochromic oxidation and pH in CaCl₂ (Laboratório de Fertilidade do Solo, Ilha Solteira); bulk density by the core method and particle size by the pipette method, before cropping only (LabSolos, FCT/UNESP); As, Cd, Pb, Cu and Cr by acid digestion (USEPA 3050B) and ICP-OES (LABB, Blumenau).
@@ -42,9 +41,9 @@ Fieldwork and laboratory analyses were carried out for the dissertation, in the 
 - **Mite tests**: `data/raw/mites/` holds the reproduction test (`reproduction_test.xlsx`, OECD 232, 28 days, 15 adults per replicate, Cd 0 to 1200 mg/kg), the growth test by colour of the mites (`growth_colour_calculation.xlsx`, Jegede et al. 2023, days 0 to 14, Cd 0, 200 and 400 mg/kg; `growth_colour_updated.xlsx` is a later version, see issue 18) and the water holding capacity of the soils used (`water_holding_capacity.xlsx`).
 - **Lab reports**: the PDFs are kept locally in `data/raw/lab_reports/` (`metals/original/`, `metals/corrected/`, `chemistry/`, `physics/` and `ucdavis/`, named by `sample_id`) but are not published, since they contain personal data of the client. The two transcribed tables keep every reported value with its report number or validation key and dates. The fertility reports are scanned images, so they were transcribed by reading and checked through their internal consistency (SB, CEC, V, Ca/CEC, Mg/CEC and m all add up) and against the spreadsheet. Every sample of every profile now comes from a report.
 
-## 📁 Repository structure
+## 📁 Repository structure {#repository-structure}
 
-```
+```         
 masters_dissertation/
 ├── index.qmd           #final report (home page of the website)
 ├── _quarto.yml         #website configuration
@@ -65,7 +64,7 @@ masters_dissertation/
 └── LICENSE             #MIT (code); data and figures under CC BY 4.0
 ```
 
-## 📖 Data dictionary
+## 📖 Data dictionary {#data-dictionary}
 
 All tables are joined by `sample_id`, in the format `profile_period_order` (e.g. `p1_pre_3`). Text values are lowercase with `_` instead of spaces. Missing values = `NA`.
 
@@ -121,24 +120,24 @@ All tables are joined by `sample_id`, in the format `profile_period_order` (e.g.
 | `report_version` | integer | \- | 0 = original report, 1 = corrected report | no |
 | `current` | logical | \- | TRUE = version in force for that report | no |
 | `value` | numeric | mg/kg | ≥ 0 | yes, when below the limit |
-| `below_limit` | logical | \- | TRUE = reported as "<0.1000" | no |
+| `below_limit` | logical | \- | TRUE = reported as "\<0.1000" | no |
 | `lod_reported`, `loq_reported`, `uncertainty` | numeric | mg/kg | as reported by the laboratory | yes (Cu of P1 in the original reports; Cu uncertainty of `p1_post_1`) |
 
-## ✅ Data validation
+## ✅ Data validation {#data-validation}
 
 `validate_soils()` (`scripts/functions.R`) checks the chemistry table against this dictionary, with a unique `sample_id`, valid `profile` and `period`, pH between 3 and 8, V between 0 and 100% and SB = K + Ca + Mg. `flag_rows()` applies the same rules row by row and adds a `flag` column (TRUE = the row breaks a rule) and a `reason` column. Both run in `01_prepare_data.R` and at the start of the report.
 
 Measured values are kept as reported. Issues found when checking the spreadsheet against the dissertation and the lab reports:
 
-1. `p2_pre_3` (Bt). SB is 75.7 in the spreadsheet, but K + Ca + Mg = 77.5, and CEC and V only match 77.5. The fertility report gives 77.5, which is used. 
-2. Cu of P1. In the original reports, Cu was given in mg/dm³ by an internal procedure (PO 205), analysed on another date, with no LOD, LOQ or uncertainty. After this was questioned, the laboratory issued corrected reports (version 1) giving Cu in mg/kg by USEPA 3050B and 6010C, like the other metals, with the same numbers. These corrected reports are used. The numbers are identical to two decimals (7.19 became 7.1900), and the laboratory confirmed by e-mail that the results were correct and only the method reference was wrong in the original reports.
-3. Corrected report 10821/2025.1 (`p1_post_1`) gives, for Cu, a LOD of 0.0333 (0.3333 in every other result) and an uncertainty of "11" (about 15% of the value elsewhere). Its analysis date (2026-08-12) is the date of the review. The Cu value (9.57) is used, and its uncertainty is set to NA.
-4. Cu of P2 was always reported in mg/kg by USEPA 3050B. The mg/dm³ label in the spreadsheet was a typing error.
-5. The LOD (0.3333) and LOQ (0.1) look swapped in the lab reports themselves, since the LOD should be the smaller one (LOQ ≈ 3.3 × LOD). Kept as reported.
-6. The spreadsheet cut the results to two decimals instead of rounding them (61.0652 became 61.06). `01_prepare_data.R` uses the reports and checks that no difference exceeds 0.01.
-7. The corrected reports include sample 10813/2025, from the same batch (same proposal and date), which belongs to another study supervised by the same advisor. It was left out and is not stored in this project.
-8. Layers of P1 after cropping have different names in each source (ap/e/bt in the chemistry sheet, e1/bt1/bt2 in the metals sheet, e-1/bt1/bt2 in the lab reports). The names published in the dissertation (Table 3, ap/bt/e) are used and tables are joined by layer order.
-9. The P2 morphology in the spreadsheet is a copy of P1 and was replaced by Quadro 17 of the dissertation.
+1.  `p2_pre_3` (Bt). SB is 75.7 in the spreadsheet, but K + Ca + Mg = 77.5, and CEC and V only match 77.5. The fertility report gives 77.5, which is used.
+2.  Cu of P1. In the original reports, Cu was given in mg/dm³ by an internal procedure (PO 205), analysed on another date, with no LOD, LOQ or uncertainty. After this was questioned, the laboratory issued corrected reports (version 1) giving Cu in mg/kg by USEPA 3050B and 6010C, like the other metals, with the same numbers. These corrected reports are used. The numbers are identical to two decimals (7.19 became 7.1900), and the laboratory confirmed by e-mail that the results were correct and only the method reference was wrong in the original reports.
+3.  Corrected report 10821/2025.1 (`p1_post_1`) gives, for Cu, a LOD of 0.0333 (0.3333 in every other result) and an uncertainty of "11" (about 15% of the value elsewhere). Its analysis date (2026-08-12) is the date of the review. The Cu value (9.57) is used, and its uncertainty is set to NA.
+4.  Cu of P2 was always reported in mg/kg by USEPA 3050B. The mg/dm³ label in the spreadsheet was a typing error.
+5.  The LOD (0.3333) and LOQ (0.1) look swapped in the lab reports themselves, since the LOD should be the smaller one (LOQ ≈ 3.3 × LOD). Kept as reported.
+6.  The spreadsheet cut the results to two decimals instead of rounding them (61.0652 became 61.06). `01_prepare_data.R` uses the reports and checks that no difference exceeds 0.01.
+7.  The corrected reports include sample 10813/2025, from the same batch (same proposal and date), which belongs to another study supervised by the same advisor. It was left out and is not stored in this project.
+8.  Layers of P1 after cropping have different names in each source (ap/e/bt in the chemistry sheet, e1/bt1/bt2 in the metals sheet, e-1/bt1/bt2 in the lab reports). The names published in the dissertation (Table 3, ap/bt/e) are used and tables are joined by layer order.
+9.  The P2 morphology in the spreadsheet is a copy of P1 and was replaced by Quadro 17 of the dissertation.
 10. Depth of `p2_pre_2` was 0-21 cm in the spreadsheet and was corrected to 8-21 cm.
 11. The OC column was dropped. It exists for only some samples, its unit (mg/kg, as printed in the fertility report itself) does not match, and it equals OM / 1.724.
 12. P3 depths differ between chemistry (c2 22-43, c3 45-60+) and physics (c2 22-45+).
@@ -159,26 +158,33 @@ Measured values are kept as reported. Issues found when checking the spreadsheet
 27. The report of P1 after cropping also holds a sample of another site (Sítio Okimoto), and the report of P3 after harvest three samples of another site (Araribóia). Neither belongs to this study and neither was transcribed.
 28. P3 after harvest (0-20 and 20-40 cm) is in `chemistry_lab_results.csv` and in `soil_chemistry.csv`, but not in the report, since P3 was only used for the mite test, which took the 0-22 cm layer sampled before planting.
 
-## 🔁 Reproducibility
+## 🔁 Reproducibility {#reproducibility}
 
 Developed with R 4.6.2 and Quarto. Package versions are recorded in `renv.lock`; the main ones are tidyverse, readxl, munsell, drc and knitr.
 
-1. Clone the repository and open `masters_dissertation.Rproj` in RStudio:
-   ```bash
-   git clone https://github.com/runaweay/masters_dissertation.git
-   ```
-2. Install the packages with the same versions: `renv::restore()`. If `munsell` or `drc` are missing from `renv.lock`, install them once with `install.packages(c("munsell", "drc"))` and record them with `renv::snapshot()`.
-3. Run `scripts/01_prepare_data.R`: reads the spreadsheet, the particle size worksheet, the bulk density sheet and the two lab results tables, validates the data and writes the six tables in `data/processed/`.
-4. Run `scripts/02_eda.R`: compares the contents with the reference values, computes the depth-weighted means and saves the exploratory figures in `figures/`.
-5. Run `scripts/03_hypothesis.R`: runs the analyses guided by the dissertation's hypothesis and saves figures 04 to 07 in `figures/`.
-6. Run `scripts/04_mites.R`: fits the dose-response curves of the mite tests (the LC50 and EC50 match the dissertation) and saves figures 08 and 09 in `figures/`.
-7. In the Terminal, run `quarto render`: validates the data again and builds the report in `docs/`, published with GitHub Pages.
+1.  Clone the repository and open `masters_dissertation.Rproj` in RStudio:
 
-## 👾 Use of artificial intelligence
+    ``` bash
+    git clone https://github.com/runaweay/masters_dissertation.git
+    ```
+
+2.  Install the packages with the same versions: `renv::restore()`. If `munsell` or `drc` are missing from `renv.lock`, install them once with `install.packages(c("munsell", "drc"))` and record them with `renv::snapshot()`.
+
+3.  Run `scripts/01_prepare_data.R`: reads the spreadsheet, the particle size worksheet, the bulk density sheet and the two lab results tables, validates the data and writes the six tables in `data/processed/`.
+
+4.  Run `scripts/02_eda.R`: compares the contents with the reference values, computes the depth-weighted means and saves the exploratory figures in `figures/`.
+
+5.  Run `scripts/03_hypothesis.R`: runs the analyses guided by the dissertation's hypothesis and saves figures 04 to 07 in `figures/`.
+
+6.  Run `scripts/04_mites.R`: fits the dose-response curves of the mite tests (the LC50 and EC50 match the dissertation) and saves figures 08 and 09 in `figures/`.
+
+7.  In the Terminal, run `quarto render`: validates the data again and builds the report in `docs/`, published with GitHub Pages.
+
+## 👾 Use of artificial intelligence {#use-of-artificial-intelligence}
 
 I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcribe the lab reports, check both against the dissertation, write the scripts, translate the project into English and organize the repository, and as support to draft texts. I reviewed and adjusted all the content, and the analysis decisions are my own.
 
-## 🙌 Credits
+## 🙌 Credits {#credits}
 
 - Prof. Dr. João Osvaldo Rodrigues Nunes, advisor of the master's dissertation, and FAPESP, for the funding.
 - Prof. Sara Acevedo, for the course *Visualización de datos medioambientales con R*, its materials and examples.
@@ -187,12 +193,12 @@ I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcrib
 - Okabe-Ito colour palette, colourblind-friendly.
 - R packages: tidyverse, readxl, munsell, drc, knitr and renv; report built with Quarto.
 
-## 📝 How to cite
+## 📝 How to cite {#how-to-cite}
 
-Moreno, M. S. (2026). *Potentially toxic metals in Anthrosols of the APA do Timburi* [Software and data]. GitHub. https://github.com/runaweay/masters_dissertation
+Moreno, M. S. (2026). *Potentially toxic metals in Anthrosols of the APA do Timburi* \[Software and data\]. GitHub. https://github.com/runaweay/masters_dissertation
 
-For the original study, cite the dissertation: Moreno, M. S. (2026). *Caracterização de metais potencialmente tóxicos em Antropossolos na APA do Timburi, Presidente Prudente/SP: implicações para o Antropoceno* [Master's dissertation, Universidade Estadual Paulista]. FCT/UNESP.
+For the original study, cite the dissertation: Moreno, M. S. (2026). *Caracterização de metais potencialmente tóxicos em Antropossolos na APA do Timburi, Presidente Prudente/SP: implicações para o Antropoceno* \[Master's dissertation, Universidade Estadual Paulista\]. FCT/UNESP.
 
-## ⚖️ License
+## ⚖️ License {#license}
 
 The code is released under the [MIT License](LICENSE). The data in `data/` and the figures are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): they can be reused with credit to Mariana dos Santos Moreno (@runaweay).
