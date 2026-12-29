@@ -670,7 +670,7 @@ The clearest effect was again in P1 (@fig-growth). After cropping, no mites were
 
 P3, on the lower slope, points the same way as the reproduction test. Its soil was the 0 to 22 cm layer, which has pH `r fmt(p3c1$ph_cacl2)`, `r fmt(p3c1$om_g_dm3 / 10, 1)`% of organic matter and a CEC of `r fmt(p3c1$cec_mmolc_dm3 / 10, 2)` cmol~c~/kg, that is, closer to P1 than to P2, and it was one of the two soils where mites went missing or stopped darkening under Cd.
 
-## Conclusions
+## 📝 Conclusions
 
 - Cu stays inside the range of soils of the same parent material in São Paulo, and no layer reaches the Cetesb QRV for Cu. Cr is the element that stands out, with six layers of P1 above the QRV, all of them below the agricultural intervention value, while P2 stays below every reference.
 - On the same Ap sample of P1, the two laboratories agree on Cu but not on Cr, Pb and As, so the absolute contents carry a wider uncertainty than each report states, even though the comparisons within this study are unaffected.
@@ -687,7 +687,7 @@ P3, on the lower slope, points the same way as the reproduction test. Its soil w
 
 The code, the data and the data dictionary are in the repository [github.com/runaweay/masters_dissertation](https://github.com/runaweay/masters_dissertation).
 
-## Acknowledgements
+## 🙌 Acknowledgements
 
 To Prof. [João Osvaldo](https://scholar.google.com/citations?user=HHLwjYwAAAAJ), for supervising the master's research.
 
@@ -695,7 +695,7 @@ To Prof. [Olukayode Jegede](https://scholar.google.com/citations?user=yYLTJvsAAA
 
 To Prof. [Sara Acevedo](https://scholar.google.com/citations?user=WJqqnIQAAAAJ), for the final guidance on statistics and on the use of R, and for pointing me to her package [ggsoiltexture](https://github.com/Saryace/ggsoiltexture), used in the dissertation.
 
-## References
+## 🗒️ References
 
 ::: {#refs}
 :::

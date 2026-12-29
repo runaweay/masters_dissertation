@@ -23,7 +23,7 @@ This is an exploratory analysis of the data from my master's dissertation, "Cara
 
 <a id="exploratory-questions"></a>
 
-## ❓ Exploratory questions
+## ❓ Exploratory questions {#exploratory-questions}
 
 1.  Which PTMs (As, Cd, Pb, Cu and Cr) are present in the soils, and do they exceed the São Paulo state guideline values (Cetesb) or the geochemical background of sandstone soils?
 2.  How do the contents compare with the published reference values, and do the two laboratories agree on the same sample?
@@ -34,7 +34,7 @@ This is an exploratory analysis of the data from my master's dissertation, "Cara
 
 <a id="where-the-data-come-from"></a>
 
-## 🧪 Where the data come from
+## 🧪 Where the data come from {#where-the-data-come-from}
 
 Fieldwork and laboratory analyses were carried out for the dissertation, in the Timburi EPA (Presidente Prudente, São Paulo, Brazil), on soils developed from the Adamantina sandstone. The toxicity tests, the fertility of the native forest soil and a check of the metals of one sample were done at UC Davis in 2025, during an exchange in the laboratory of Prof. Olukayode Jegede.
 
@@ -46,7 +46,7 @@ Fieldwork and laboratory analyses were carried out for the dissertation, in the 
 
 <a id="repository-structure"></a>
 
-## 📁 Repository structure
+## 📁 Repository structure {#repository-structure}
 
 ```         
 masters_dissertation/
@@ -73,7 +73,7 @@ masters_dissertation/
 
 <a id="data-dictionary"></a>
 
-## 📖 Data dictionary
+## 📖 Data dictionary {#data-dictionary}
 
 All tables are joined by `sample_id`, in the format `profile_period_order` (e.g. `p1_pre_3`). Text values are lowercase with `_` instead of spaces. Missing values = `NA`.
 
@@ -134,7 +134,7 @@ All tables are joined by `sample_id`, in the format `profile_period_order` (e.g.
 
 <a id="data-validation"></a>
 
-## ✅ Data validation
+## ✅ Data validation {#data-validation}
 
 `validate_soils()` (`scripts/functions.R`) checks the chemistry table against this dictionary, with a unique `sample_id`, valid `profile` and `period`, pH between 3 and 8, V between 0 and 100% and SB = K + Ca + Mg. `flag_rows()` applies the same rules row by row and adds a `flag` column (TRUE = the row breaks a rule) and a `reason` column. Both run in `01_prepare_data.R` and at the start of the report.
 
@@ -142,7 +142,7 @@ The transcriptions were checked before use. Each fertility report was confirmed 
 
 <a id="reproducibility"></a>
 
-## 🔁 Reproducibility
+## 🔁 Reproducibility {#reproducibility}
 
 Developed with R 4.6.2 and Quarto. Package versions are recorded in `renv.lock`; the main ones are tidyverse, readxl, munsell, drc and knitr.
 
@@ -166,13 +166,13 @@ Developed with R 4.6.2 and Quarto. Package versions are recorded in `renv.lock`;
 
 <a id="use-of-artificial-intelligence"></a>
 
-## 👾 Use of artificial intelligence
+## 👾 Use of artificial intelligence {#use-of-artificial-intelligence}
 
 I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcribe the lab reports, organize the repository, and as support to draft texts. I reviewed and adjusted all the content, and the analysis decisions are my own.
 
 <a id="credits"></a>
 
-## 🙌 Credits
+## 🙌 Credits {#credits}
 
 - Prof. Dr. João Osvaldo Rodrigues Nunes, advisor of the master's dissertation, and FAPESP, for the funding.
 - Prof. Sara Acevedo, for the course *Visualización de datos medioambientales con R*, its materials and examples.
@@ -183,7 +183,7 @@ I used Claude (Anthropic) to convert the spreadsheet into tidy tables, transcrib
 
 <a id="how-to-cite"></a>
 
-## 📝 How to cite
+## 📝 How to cite {#how-to-cite}
 
 Moreno, M. S. (2026). *Potentially toxic metals in Anthrosols of the Timburi EPA* \[Software and data\]. GitHub. https://github.com/runaweay/masters_dissertation
 
@@ -191,6 +191,6 @@ For the original study, cite the dissertation: Moreno, M. S. (2026). *Caracteriz
 
 <a id="license"></a>
 
-## ⚖️ License
+## ⚖️ License {#license}
 
 The code is released under the [MIT License](LICENSE). The data in `data/` and the figures are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): they can be reused with credit to Mariana dos Santos Moreno (@runaweay).
